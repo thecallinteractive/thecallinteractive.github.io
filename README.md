@@ -1,31 +1,51 @@
 # The Call Interactive — Official Studio Website
 
-Trang web giới thiệu studio làm game độc lập **The Call Interactive** (*"Play Without Limits"*), trưng bày toàn bộ sản phẩm đang phát hành trên Google Play (CH Play) và đội ngũ sáng lập.
+Trang web đa trang (multi-page) theo phong cách **Vintage Indie Game Studio** giới thiệu **The Call Interactive** (*"Play Without Limits"*), toàn bộ sản phẩm trên Google Play (CH Play) và đội ngũ sáng lập.
 
-## Cấu Trúc Dự Án
+## Kiến Trúc Đa Trang & Chia Nhỏ Thành Phần
 
-- `index.html` — Trang chủ HTML5 chuẩn ngữ nghĩa (phong cách vintage indie game studio).
-- `css/styles.css` — Toàn bộ giao diện vintage giấy vẽ kỹ thuật / hộp băng game cổ điển.
-- `js/data.js` — Dữ liệu tập trung (song ngữ `vi` / `en`) gồm thông tin studio, 4 tựa game trên CH Play, triết lý làm game và thẻ thành viên.
-- `js/main.js` — Xử lý hiển thị kho game, lọc thể loại, bộ chọn băng game ở Hero, Lightbox xem ảnh và chuyển ngôn ngữ VI/EN.
-- `assets/team/` — Ảnh chân dung của Game Designer (`game-designer.png`) và Game Developer (`game-developer.png`).
-- `.nojekyll` — Đảm bảo GitHub Pages phục vụ nguyên bản các tệp tĩnh mà không qua Jekyll.
+### 5 Trang Độc Lập (Dễ Nhìn, Không Nhồi Nhét)
+- `index.html` — **Trang Chủ**: Hero + Bộ chọn băng game 01–04, 4 thẻ tóm tắt game nhanh và lối tắt sang Đội Ngũ / Về Studio.
+- `games.html` — **Kho Game**: Bộ lọc thể loại (`Tất Cả`, `Chiến Thuật`, `Giải Đố`, `Casual`) + nút đổi chế độ xem **Lưới / Danh Sách**.
+- `game.html?id=...` — **Chi Tiết Từng Game**: Chia thành 4 thẻ con (`Tổng Quan`, `Tính Năng`, `Thư Viện Ảnh`, `Thông Số`) kèm hộp phóng to ảnh Lightbox.
+- `team.html` — **Đội Ngũ**: 2 thẻ nhân vật (Game Designer & Game Developer), mỗi thẻ chia 3 thẻ con (`Hồ Sơ`, `Kỹ Năng`, `Đóng Góp`) + Quy trình làm game 3 bước.
+- `about.html` — **Về Studio**: Bảng chỉ số studio + Sổ tay chia 3 thẻ con (`Triết Lý Làm Game`, `Cột Mốc 2026`, `Nền Tảng & CH Play`).
+
+### Thư Mục Mã Nguồn Chia Nhỏ
+```text
+css/
+├── main.css                     # Tệp gom CSS
+├── base/        tokens.css, reset.css, buttons.css
+├── components/  navbar.css, footer.css, tabs.css, cards.css, cartridge-deck.css, lightbox.css
+└── pages/       home.css, game-detail.css, team.css, about.css
+
+js/
+├── core/        state.js, layout.js
+├── data/        studio.js, games.js, team.js, about.js
+├── components/  navbar.js, footer.js, lightbox.js, cartridge-deck.js, game-card.js, member-card.js
+└── pages/       home.js, games.js, game-detail.js, team.js, about.js
+
+assets/
+├── favicon.svg
+└── team/        game-designer.png, game-developer.png
+```
 
 ## Cách Cập Nhật Nội Dung & Tự Động Đổi Web Khi Push Lên GitHub
 
-Trang web này là website tĩnh không cần bước build (`zero-build`), tương thích trực tiếp với **GitHub Pages** tại địa chỉ `https://thecallinteractive.github.io`.
+Trang web dùng mã nguồn tĩnh (`zero-build`), hoạt động trực tiếp trên **GitHub Pages** tại `https://thecallinteractive.github.io` và mở được cả khi chạy cục bộ:
 
-1. **Chỉnh sửa nội dung:**
-   - Để thêm game mới hoặc cập nhật link tải CH Play / mô tả: mở [`js/data.js`](js/data.js) và thêm hoặc sửa mục trong mảng `games`.
-   - Để điền tên riêng cho thành viên: sửa trường `name` trong mảng `team` của [`js/data.js`](js/data.js).
+1. **Chỉnh sửa dữ liệu theo từng tệp nhỏ trong `js/data/`:**
+   - Thêm/sửa game: [`js/data/games.js`](js/data/games.js)
+   - Điền tên thành viên / sửa kỹ năng / đóng góp: [`js/data/team.js`](js/data/team.js)
+   - Cập nhật cột mốc / triết lý studio: [`js/data/about.js`](js/data/about.js)
+   - Sửa câu chữ chung / menu: [`js/data/studio.js`](js/data/studio.js)
 2. **Đẩy thay đổi lên GitHub:**
    ```bash
    git add .
    git commit -m "Update studio website"
    git push -u origin main
    ```
-3. **Kiểm tra bật GitHub Pages (chỉ cần làm 1 lần đầu tiên):**
-   - Vào repository `thecallinteractive/thecallinteractive.github.io` trên GitHub → **Settings** → **Pages**.
-   - Tại mục **Build and deployment → Source**, chọn **Deploy from a branch**.
-   - Chọn nhánh **`main`** và thư mục **`/ (root)`**, sau đó nhấn **Save**.
-   - Từ đó trở đi, mỗi lần bạn `git push` lên nhánh `main`, GitHub Pages sẽ tự động cập nhật trang web sau khoảng 30–60 giây.
+3. **Bật GitHub Pages (1 lần duy nhất):**
+   - Vào repository `thecallinteractive/thecallinteractive.github.io` → **Settings** → **Pages**.
+   - Chọn **Deploy from a branch** → nhánh **`main`** → thư mục **`/ (root)`** → **Save**.
+   - Sau đó mỗi lần bạn `git push`, trang web tự động cập nhật sau khoảng 30–60 giây.

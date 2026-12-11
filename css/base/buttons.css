@@ -1,0 +1,86 @@
+/* Retro tactile buttons, badges, and stamps */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 11px 18px;
+  border: var(--border-ink);
+  border-radius: var(--radius-sm);
+  font-weight: 700;
+  font-size: 0.92rem;
+  letter-spacing: 0.01em;
+  box-shadow: var(--shadow-retro);
+  transition: transform var(--transition), box-shadow var(--transition), background-color var(--transition);
+}
+
+.btn:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: var(--shadow-retro-lg);
+}
+
+.btn:active {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0 var(--ink);
+}
+
+.btn-primary {
+  background-color: var(--crimson);
+  color: var(--bg-ivory);
+}
+
+.btn-primary:hover {
+  background-color: var(--crimson-dark);
+}
+
+.btn-secondary {
+  background-color: var(--bg-ivory);
+  color: var(--ink);
+}
+
+.btn-secondary:hover {
+  background-color: var(--bg-kraft);
+}
+
+.btn-store {
+  background-color: var(--felt-green);
+  color: var(--bg-ivory);
+}
+
+.btn-store:hover {
+  background-color: #244a3d;
+}
+
+.btn-sm {
+  padding: 7px 13px;
+  font-size: 0.83rem;
+  box-shadow: var(--shadow-retro-sm);
+}
+
+.stamp-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 11px;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  background: var(--bg-ivory);
+  border: 1.5px solid var(--ink);
+  border-radius: 3px;
+  box-shadow: 2px 2px 0 var(--ink);
+}
+
+.stamp-pill--crimson {
+  background: var(--crimson);
+  color: var(--bg-ivory);
+}
+
+.stamp-pill--green {
+  background: var(--felt-light);
+  color: var(--felt-green);
+  border-color: var(--felt-green);
+  box-shadow: 2px 2px 0 var(--felt-green);
+}

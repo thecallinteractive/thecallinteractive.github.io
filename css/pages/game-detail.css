@@ -1,0 +1,225 @@
+/* Game Detail Page (game.html?id=...) */
+.detail-header-card {
+  background: var(--bg-ivory);
+  border: var(--border-ink);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-retro-lg);
+  overflow: hidden;
+  margin-bottom: 26px;
+}
+
+.detail-spine {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 20px;
+  background: var(--ink);
+  color: var(--bg-parchment);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.detail-header-body {
+  padding: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+
+.detail-identity {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  flex: 1;
+  min-width: 260px;
+}
+
+.detail-icon {
+  width: 88px;
+  height: 88px;
+  border-radius: 18px;
+  border: var(--border-ink);
+  box-shadow: var(--shadow-retro-sm);
+  object-fit: cover;
+  flex-shrink: 0;
+  background: var(--bg-kraft);
+}
+
+.detail-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.65rem, 3vw, 2.25rem);
+  font-weight: 900;
+}
+
+.detail-tagline {
+  margin: 6px 0 0;
+  color: var(--crimson-dark);
+  font-weight: 600;
+  font-size: 0.96rem;
+}
+
+.detail-cta-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.detail-inspector {
+  background: var(--bg-ivory);
+  border: var(--border-ink);
+  border-radius: var(--radius-md);
+  padding: 22px 24px;
+  box-shadow: var(--shadow-retro);
+}
+
+.detail-panel {
+  padding-top: 20px;
+}
+
+.detail-overview-text {
+  margin: 0 0 22px;
+  font-size: 1rem;
+  color: var(--ink-muted);
+  max-width: 72ch;
+}
+
+.loop-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.loop-step {
+  background: var(--bg-parchment);
+  border: var(--border-ink);
+  border-radius: var(--radius-sm);
+  padding: 16px;
+}
+
+.loop-num {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--crimson);
+}
+
+.loop-title {
+  margin: 4px 0 6px;
+  font-family: var(--font-display);
+  font-size: 1.12rem;
+  font-weight: 800;
+}
+
+.loop-desc {
+  margin: 0;
+  font-size: 0.89rem;
+  color: var(--ink-muted);
+}
+
+/* Feature sub-cards */
+.features-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.feature-detail-card {
+  background: var(--bg-parchment);
+  border: var(--border-ink);
+  border-radius: var(--radius-sm);
+  padding: 16px 18px;
+}
+
+.feature-detail-title {
+  margin: 0 0 6px;
+  font-family: var(--font-display);
+  font-size: 1.14rem;
+  font-weight: 800;
+  color: var(--ink);
+}
+
+.feature-detail-desc {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--ink-muted);
+}
+
+/* Gallery */
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.gallery-shot-btn {
+  padding: 0;
+  aspect-ratio: 16 / 9;
+  border: var(--border-ink);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  background: var(--bg-console);
+  box-shadow: var(--shadow-retro-sm);
+  transition: transform var(--transition);
+}
+
+.gallery-shot-btn:hover {
+  transform: translateY(-3px);
+}
+
+.gallery-shot-btn img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Vintage Specs Table */
+.specs-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.spec-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 14px;
+  background: var(--bg-parchment);
+  border: 1.5px solid var(--ink);
+  border-radius: var(--radius-sm);
+}
+
+.spec-key {
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  color: var(--ink-muted);
+  text-transform: uppercase;
+}
+
+.spec-val {
+  font-weight: 700;
+  font-size: 0.92rem;
+  text-align: right;
+}
+
+.related-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+@media (max-width: 860px) {
+  .loop-grid,
+  .features-grid,
+  .gallery-grid,
+  .specs-grid,
+  .related-grid {
+    grid-template-columns: 1fr;
+  }
+}

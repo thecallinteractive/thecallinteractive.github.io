@@ -1,0 +1,104 @@
+/* Vintage print colophon footer */
+.site-footer {
+  background: var(--bg-console);
+  color: var(--bg-parchment);
+  border-top: 4px solid var(--ink);
+  padding: 48px 0 24px;
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 1.3fr 0.75fr 1fr;
+  gap: 32px;
+  padding-bottom: 28px;
+  border-bottom: 1px dashed rgba(244, 236, 216, 0.25);
+}
+
+.footer-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.footer-brand img {
+  width: 44px;
+  height: 44px;
+  border-radius: 8px;
+  border: 2px solid var(--brass);
+  object-fit: cover;
+}
+
+.footer-brand-name {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 800;
+}
+
+.footer-brand-motto {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--amber-crt);
+}
+
+.footer-tagline {
+  margin: 0;
+  color: rgba(244, 236, 216, 0.78);
+  font-size: 0.9rem;
+  max-width: 44ch;
+}
+
+.footer-col-title {
+  margin: 0 0 12px;
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--amber-crt);
+}
+
+.footer-links {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.footer-links a {
+  color: rgba(244, 236, 216, 0.85);
+  font-size: 0.9rem;
+  transition: color var(--transition);
+}
+
+.footer-links a:hover {
+  color: var(--amber-crt);
+}
+
+.footer-store-note {
+  margin: 0 0 14px;
+  font-size: 0.88rem;
+  color: rgba(244, 236, 216, 0.78);
+}
+
+.footer-bottom {
+  padding-top: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  font-family: var(--font-mono);
+  font-size: 0.73rem;
+  color: rgba(244, 236, 216, 0.62);
+}
+
+@media (max-width: 900px) {
+  .footer-grid {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+}

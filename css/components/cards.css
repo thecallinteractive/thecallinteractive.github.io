@@ -1,0 +1,312 @@
+/* Reusable Spotlight, Catalog Cartridge Cards, and Store Callout Banner */
+.spotlight-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.spotlight-card {
+  display: flex;
+  flex-direction: column;
+  background: var(--bg-ivory);
+  border: var(--border-ink);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-retro);
+  overflow: hidden;
+  transition: transform var(--transition), box-shadow var(--transition);
+}
+
+.spotlight-card:hover {
+  transform: translate(-3px, -3px);
+  box-shadow: var(--shadow-retro-lg);
+}
+
+.spotlight-spine {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 7px 12px;
+  background: var(--bg-kraft);
+  border-bottom: var(--border-ink);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 700;
+}
+
+.spotlight-card.is-featured .spotlight-spine {
+  background: var(--ink);
+  color: var(--bg-parchment);
+}
+
+.spotlight-body {
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  flex: 1;
+}
+
+.spotlight-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.spotlight-icon {
+  width: 52px;
+  height: 52px;
+  border-radius: 12px;
+  border: var(--border-ink);
+  object-fit: cover;
+  flex-shrink: 0;
+  background: var(--bg-kraft);
+}
+
+.spotlight-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.08rem;
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.spotlight-genre {
+  margin-top: 3px;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--ink-muted);
+}
+
+.spotlight-badge {
+  align-self: flex-start;
+  padding: 3px 8px;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 700;
+  border-radius: 3px;
+  background: var(--bg-parchment);
+  border: 1px solid var(--ink);
+  color: var(--crimson-dark);
+}
+
+.spotlight-actions {
+  margin-top: auto;
+  padding-top: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+/* Catalog Grid & List Modes */
+.games-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.games-grid.is-list {
+  grid-template-columns: 1fr;
+  gap: 16px;
+}
+
+.game-card {
+  display: flex;
+  flex-direction: column;
+  background: var(--bg-ivory);
+  border: var(--border-ink);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-retro);
+  overflow: hidden;
+  transition: transform var(--transition), box-shadow var(--transition);
+}
+
+.game-card:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: var(--shadow-retro-lg);
+}
+
+.game-card-spine {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 9px 16px;
+  background: var(--bg-kraft);
+  border-bottom: var(--border-ink);
+  font-family: var(--font-mono);
+  font-size: 0.73rem;
+  font-weight: 700;
+}
+
+.game-card.is-featured .game-card-spine {
+  background: var(--ink);
+  color: var(--bg-parchment);
+}
+
+.game-badge {
+  padding: 3px 8px;
+  border-radius: 3px;
+  background: var(--crimson);
+  color: var(--bg-ivory);
+  font-size: 0.69rem;
+}
+
+.game-card-body {
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  flex: 1;
+}
+
+.game-head {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.game-icon {
+  width: 68px;
+  height: 68px;
+  border-radius: 14px;
+  border: var(--border-ink);
+  box-shadow: var(--shadow-retro-sm);
+  object-fit: cover;
+  flex-shrink: 0;
+  background: var(--bg-kraft);
+}
+
+.game-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-weight: 900;
+  line-height: 1.2;
+}
+
+.game-meta-line {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 4px;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--ink-muted);
+}
+
+.game-tagline {
+  margin: 0;
+  font-weight: 600;
+  color: var(--ink-muted);
+  font-size: 0.93rem;
+}
+
+.game-features {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.feature-chip {
+  padding: 4px 9px;
+  font-family: var(--font-mono);
+  font-size: 0.71rem;
+  font-weight: 600;
+  background: var(--bg-parchment);
+  border: 1.5px solid var(--ink);
+  border-radius: 3px;
+}
+
+.game-card-footer {
+  margin-top: auto;
+  padding: 13px 18px;
+  border-top: 1.5px dashed rgba(35, 28, 22, 0.25);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.game-card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* List mode layout inside Catalog */
+.games-grid.is-list .game-card-body {
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.games-grid.is-list .game-list-main {
+  flex: 1;
+  min-width: 260px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* Store Banner */
+.store-callout {
+  margin-top: 32px;
+  padding: 24px 28px;
+  background: var(--bg-console);
+  color: var(--bg-ivory);
+  border: 3px solid var(--ink);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-retro-lg);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.store-callout-copy {
+  max-width: 58ch;
+}
+
+.store-callout-eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  color: var(--amber-crt);
+  text-transform: uppercase;
+}
+
+.store-callout-title {
+  margin: 5px 0 6px;
+  font-family: var(--font-display);
+  font-size: 1.45rem;
+  font-weight: 800;
+}
+
+.store-callout-desc {
+  margin: 0;
+  color: rgba(250, 245, 232, 0.8);
+  font-size: 0.92rem;
+}
+
+@media (max-width: 1024px) {
+  .spotlight-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 820px) {
+  .games-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 560px) {
+  .spotlight-grid {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,0 +1,216 @@
+/* Interactive Vintage Cartridge Console Deck */
+.cartridge-deck {
+  position: relative;
+  background: var(--bg-console);
+  color: var(--bg-ivory);
+  border: 3px solid var(--ink);
+  border-radius: var(--radius-lg);
+  padding: 18px;
+  box-shadow: 8px 8px 0 var(--ink);
+}
+
+.cartridge-deck::before,
+.cartridge-deck::after {
+  content: "+";
+  position: absolute;
+  font-family: var(--font-mono);
+  font-weight: 700;
+  color: var(--brass);
+  font-size: 0.85rem;
+  line-height: 1;
+}
+
+.cartridge-deck::before {
+  top: 7px;
+  left: 9px;
+}
+
+.cartridge-deck::after {
+  bottom: 7px;
+  right: 9px;
+}
+
+.deck-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-bottom: 10px;
+  border-bottom: 1px dashed rgba(250, 245, 232, 0.22);
+  margin-bottom: 12px;
+}
+
+.deck-label {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  color: var(--amber-crt);
+  text-transform: uppercase;
+}
+
+.deck-led {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: #a9d9be;
+}
+
+.deck-led-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #4ade80;
+  box-shadow: 0 0 8px #4ade80;
+}
+
+.deck-screen {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  border: 2px solid #3c312a;
+  background: var(--bg-console-deep);
+}
+
+.deck-screen img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.deck-screen::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0) 0px,
+    rgba(0, 0, 0, 0) 2px,
+    rgba(0, 0, 0, 0.12) 3px
+  );
+}
+
+.deck-serial-tag {
+  position: absolute;
+  top: 9px;
+  left: 9px;
+  z-index: 2;
+  padding: 4px 8px;
+  border-radius: 3px;
+  background: rgba(20, 16, 14, 0.88);
+  border: 1px solid var(--amber-crt);
+  color: var(--amber-crt);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 700;
+}
+
+.deck-game-info {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 14px;
+}
+
+.deck-game-icon {
+  width: 54px;
+  height: 54px;
+  border-radius: 12px;
+  border: 2px solid var(--brass);
+  object-fit: cover;
+  flex-shrink: 0;
+  background: var(--bg-console-deep);
+}
+
+.deck-game-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-weight: 800;
+  color: var(--bg-ivory);
+}
+
+.deck-game-genre {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--amber-crt);
+  margin-top: 2px;
+}
+
+.deck-game-tagline {
+  margin: 9px 0 0;
+  font-size: 0.86rem;
+  color: rgba(250, 245, 232, 0.82);
+  line-height: 1.45;
+}
+
+.deck-controls {
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px dashed rgba(250, 245, 232, 0.22);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.deck-slots {
+  display: flex;
+  gap: 6px;
+}
+
+.deck-slot-btn {
+  padding: 5px 10px;
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  font-weight: 700;
+  border-radius: 4px;
+  border: 1.5px solid rgba(250, 245, 232, 0.35);
+  background: rgba(255, 255, 255, 0.05);
+  color: rgba(250, 245, 232, 0.78);
+  transition: all var(--transition);
+}
+
+.deck-slot-btn:hover {
+  border-color: var(--amber-crt);
+  color: var(--bg-ivory);
+}
+
+.deck-slot-btn.is-active {
+  background: var(--amber-crt);
+  border-color: var(--amber-crt);
+  color: var(--ink);
+}
+
+.deck-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.deck-detail-link {
+  padding: 6px 11px;
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  font-weight: 700;
+  border-radius: 4px;
+  border: 1.5px solid var(--amber-crt);
+  color: var(--amber-crt);
+  transition: background-color var(--transition), color var(--transition);
+}
+
+.deck-detail-link:hover {
+  background: var(--amber-crt);
+  color: var(--ink);
+}
+
+.deck-hint {
+  margin: 8px 0 0;
+  font-family: var(--font-mono);
+  font-size: 0.69rem;
+  color: rgba(250, 245, 232, 0.56);
+}

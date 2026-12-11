@@ -1,0 +1,145 @@
+/* Shared breadcrumbs, page hero banners, filter bars & sub-tab navigation */
+.page-banner {
+  padding: 36px 0 28px;
+  background-color: rgba(234, 224, 200, 0.48);
+  border-bottom: var(--border-ink);
+}
+
+.breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  color: var(--ink-muted);
+  margin-bottom: 12px;
+}
+
+.breadcrumb a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.breadcrumb a:hover {
+  color: var(--crimson);
+}
+
+.breadcrumb-sep {
+  opacity: 0.5;
+}
+
+.breadcrumb-current {
+  color: var(--crimson);
+  font-weight: 700;
+}
+
+.page-title {
+  margin: 4px 0 8px;
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 3.8vw, 2.9rem);
+  font-weight: 900;
+  line-height: 1.12;
+}
+
+.page-lead {
+  margin: 0;
+  color: var(--ink-muted);
+  max-width: 66ch;
+  font-size: 1rem;
+}
+
+/* Toolbars & View Switchers */
+.catalog-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-bottom: 24px;
+}
+
+.filter-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.filter-tab {
+  padding: 7px 14px;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  font-weight: 700;
+  background: var(--bg-ivory);
+  border: var(--border-ink);
+  border-radius: var(--radius-sm);
+  box-shadow: 2px 2px 0 var(--ink);
+  transition: all var(--transition);
+}
+
+.filter-tab:hover {
+  background: var(--bg-kraft);
+  transform: translate(-1px, -1px);
+}
+
+.filter-tab.is-active {
+  background: var(--ink);
+  color: var(--bg-parchment);
+}
+
+.view-switcher {
+  display: inline-flex;
+  border: var(--border-ink);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  box-shadow: 2px 2px 0 var(--ink);
+}
+
+.view-btn {
+  padding: 7px 12px;
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  font-weight: 700;
+  border: none;
+  background: var(--bg-ivory);
+  color: var(--ink-muted);
+}
+
+.view-btn + .view-btn {
+  border-left: var(--border-ink);
+}
+
+.view-btn.is-active {
+  background: var(--crimson);
+  color: var(--bg-ivory);
+}
+
+/* Internal Sub-Tab Bar (used in game detail, team member cards, and about notebook) */
+.subtab-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  border-bottom: var(--border-ink);
+  padding-bottom: 10px;
+}
+
+.subtab-btn {
+  padding: 7px 13px;
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  font-weight: 700;
+  background: var(--bg-parchment);
+  border: 1.5px solid var(--ink);
+  border-radius: var(--radius-sm);
+  transition: background-color var(--transition), transform var(--transition);
+}
+
+.subtab-btn:hover {
+  background: var(--bg-kraft);
+}
+
+.subtab-btn.is-active {
+  background: var(--ink);
+  color: var(--bg-parchment);
+  box-shadow: 2px 2px 0 var(--crimson);
+}

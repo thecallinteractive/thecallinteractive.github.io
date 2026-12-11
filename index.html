@@ -8,219 +8,26 @@
       name="description"
       content="The Call Interactive — Xưởng làm game di động độc lập. Khám phá Mecha Battle Cards, Art Puzzle, Bonk Dog và Animal Link Evolution chính thức trên Google Play (CH Play)."
     />
-    <meta property="og:title" content="The Call Interactive — Indie Game Studio" />
-    <meta
-      property="og:description"
-      content="Play Without Limits. Tải các tựa game chính thức của The Call Interactive trên Google Play (CH Play)."
-    />
-    <meta property="og:type" content="website" />
-
     <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
-
-    <!-- Google Fonts with full Vietnamese diacritics support -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&family=Playfair+Display:ital,wght@0,700;0,800;0,900;1,700&display=swap"
       rel="stylesheet"
     />
-
-    <link rel="stylesheet" href="css/styles.css" />
+    <link rel="stylesheet" href="css/main.css" />
   </head>
-  <body>
-    <!-- ====================================================================
-         STICKY VINTAGE MASTHEAD NAVBAR
-         ==================================================================== -->
-    <header class="site-header">
-      <div class="container header-inner">
-        <a class="brand-link" href="#top" aria-label="The Call Interactive">
-          <img
-            class="brand-avatar"
-            src="https://play-lh.googleusercontent.com/IJbOYUBxgPU2CIWf_pXxaEg8gSngSeLkNoCCzj0sP0-Rpz0b9vzUQ77mbs8kGBVfceXY=s188-rw"
-            alt="The Call Interactive logo"
-            referrerpolicy="no-referrer"
-            onerror="this.onerror=null;this.src='assets/favicon.svg'"
-          />
-          <div class="brand-text">
-            <span class="brand-name">The Call Interactive</span>
-            <span class="brand-motto">Play Without Limits</span>
-          </div>
-        </a>
+  <body data-page="home">
+    <header id="site-header"></header>
 
-        <nav class="nav-links" aria-label="Điều hướng chính">
-          <a class="nav-link" href="#games" data-i18n="nav-games">Kho Game</a>
-          <a class="nav-link" href="#about" data-i18n="nav-about">Giới Thiệu</a>
-          <a class="nav-link" href="#team" data-i18n="nav-team">Thành Viên</a>
-          <a class="nav-link" href="#contact" data-i18n="nav-store">Cửa Hàng</a>
-        </nav>
-
-        <div class="header-actions">
-          <button
-            type="button"
-            id="lang-toggle"
-            class="lang-toggle"
-            aria-label="Chuyển ngôn ngữ Tiếng Việt / English"
-          >
-            <span data-lang-label="vi" class="is-active">VI</span>
-            <span class="lang-sep">/</span>
-            <span data-lang-label="en">EN</span>
-          </button>
-
-          <a
-            class="btn btn-primary btn-sm header-store-btn"
-            href="https://play.google.com/store/apps/dev?id=5065323969965213705"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-              <path d="M3.6 2.3a1.5 1.5 0 0 0-.6 1.2v17a1.5 1.5 0 0 0 .6 1.2l.1.1 9.5-9.5v-.2L3.7 2.2l-.1.1zm12.8 12.9-3.2-3.2v-.2l3.2-3.2.1.1 3.8 2.1c1.1.6 1.1 1.6 0 2.2l-3.8 2.1-.1.1zm-3.3-3.1-9.4 9.4c.4.3 1 .3 1.7-.1l10.9-6.2-3.2-3.1zm0-.2 3.2-3.1L5.4 2.6c-.7-.4-1.3-.4-1.7-.1l9.4 9.4z" />
-            </svg>
-            <span data-i18n="cta-store">CH Play</span>
-          </a>
-
-          <button
-            type="button"
-            id="mobile-menu-btn"
-            class="mobile-menu-btn"
-            aria-expanded="false"
-            aria-controls="mobile-drawer"
-            aria-label="Mở menu"
-          >
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
-              <line x1="4" y1="6" x2="20" y2="6" />
-              <line x1="4" y1="12" x2="20" y2="12" />
-              <line x1="4" y1="18" x2="20" y2="18" />
-            </svg>
-          </button>
-        </div>
-      </div>
-
-      <div id="mobile-drawer" class="mobile-drawer">
-        <div class="mobile-drawer-links">
-          <a href="#games" data-i18n="nav-games">Kho Game</a>
-          <a href="#about" data-i18n="nav-about">Giới Thiệu</a>
-          <a href="#team" data-i18n="nav-team">Thành Viên</a>
-          <a href="#contact" data-i18n="nav-store">Cửa Hàng</a>
-          <a
-            href="https://play.google.com/store/apps/dev?id=5065323969965213705"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Google Play (CH Play) ↗
-          </a>
-        </div>
-      </div>
-    </header>
-
-    <main id="top">
-      <!-- ==================================================================
-           HERO SECTION + INTERACTIVE CARTRIDGE DECK
-           ================================================================== -->
+    <main>
       <section class="hero-section">
         <div class="container hero-grid">
-          <div class="hero-copy">
-            <span class="stamp-pill stamp-pill--crimson" data-i18n="hero-stamp">
-              EST. 2026 • INDIE GAME STUDIO • CHỈ CÓ TRÊN CH PLAY
-            </span>
-
-            <h1 class="hero-title" data-i18n="hero-title">The Call Interactive</h1>
-
-            <div class="hero-motto-line" data-i18n="hero-motto">Play Without Limits</div>
-
-            <p class="hero-desc" data-i18n="hero-desc">
-              Xưởng làm game độc lập mang tinh thần thủ công cổ điển kết hợp trải nghiệm di động hiện đại. Từ chiến thuật thẻ bài Mecha 3v3 đến những màn giải đố thư giãn đầy màu sắc — tất cả sản phẩm hiện đều đã có mặt trên CH Play.
-            </p>
-
-            <div class="hero-cta-row">
-              <a
-                class="btn btn-primary"
-                href="https://play.google.com/store/apps/dev?id=5065323969965213705"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                  <path d="M3.6 2.3a1.5 1.5 0 0 0-.6 1.2v17a1.5 1.5 0 0 0 .6 1.2l.1.1 9.5-9.5v-.2L3.7 2.2l-.1.1zm12.8 12.9-3.2-3.2v-.2l3.2-3.2.1.1 3.8 2.1c1.1.6 1.1 1.6 0 2.2l-3.8 2.1-.1.1zm-3.3-3.1-9.4 9.4c.4.3 1 .3 1.7-.1l10.9-6.2-3.2-3.1zm0-.2 3.2-3.1L5.4 2.6c-.7-.4-1.3-.4-1.7-.1l9.4 9.4z" />
-                </svg>
-                <span data-i18n="hero-primary-btn">Tải Game Trên CH Play</span>
-              </a>
-
-              <a class="btn btn-secondary" href="#games">
-                <span data-i18n="hero-secondary-btn">Khám Phá 4 Tựa Game</span>
-                <span aria-hidden="true">↓</span>
-              </a>
-            </div>
-
-            <div class="hero-platform-note">
-              <span aria-hidden="true">●</span>
-              <span data-i18n="hero-platform-pill">
-                Độc quyền Android (CH Play) • Các nền tảng khác: Sắp ra mắt
-              </span>
-            </div>
-          </div>
-
-          <!-- Interactive Vintage Cartridge Console -->
-          <aside class="cartridge-deck" aria-label="Băng game nổi bật">
-            <div class="deck-header">
-              <span class="deck-label" data-i18n="deck-label">BĂNG GAME NỔI BẬT</span>
-              <span class="deck-led">
-                <span class="deck-led-dot" aria-hidden="true"></span>
-                <span>CH PLAY READY</span>
-              </span>
-            </div>
-
-            <div class="deck-screen">
-              <span id="deck-serial" class="deck-serial-tag">CAT-001</span>
-              <img
-                id="deck-screen-img"
-                src="https://play-lh.googleusercontent.com/b1EqexR_3O6YIc2RlfMtb7vbslVDIPxwbvYwkpZPKb7SbLeWoTq3J09vHmaiUb7BbLPupA098lXhSWFNRwn1=w526-h296-rw"
-                alt="Mecha Battle Cards screenshot"
-                referrerpolicy="no-referrer"
-                onerror="this.onerror=null;this.src='assets/favicon.svg'"
-              />
-            </div>
-
-            <div class="deck-game-info">
-              <img
-                id="deck-game-icon"
-                class="deck-game-icon"
-                src="https://play-lh.googleusercontent.com/5ViMh8swTQfX4zqoIq7DPE0Md_FjbbPSZ1HFuTYc4T55sgfc_QuLxFLh0FkEXw743_uTsjtBex1egED0h2Fsrw=w240-h480-rw"
-                alt="Mecha Battle Cards icon"
-                referrerpolicy="no-referrer"
-                onerror="this.onerror=null;this.src='assets/favicon.svg'"
-              />
-              <div class="deck-game-meta">
-                <h2 id="deck-game-title" class="deck-game-title">Mecha Battle Cards</h2>
-                <div id="deck-game-genre" class="deck-game-genre">Thẻ Bài • Chiến Thuật</div>
-              </div>
-            </div>
-
-            <p id="deck-game-tagline" class="deck-game-tagline">
-              Thu thập thẻ Mecha, xây dựng bộ bài 20 lá và đối đầu 3v3 kịch tính.
-            </p>
-
-            <div class="deck-controls">
-              <div id="deck-slots" class="deck-slots" role="group" aria-label="Chọn tựa game"></div>
-              <a
-                id="deck-play-btn"
-                class="btn btn-primary btn-sm"
-                href="https://play.google.com/store/apps/details?id=com.thecallinteractive.mechabattlecards_game"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                Xem & Tải Trên CH Play
-              </a>
-            </div>
-
-            <p class="deck-hint" data-i18n="deck-hint">
-              Chọn số băng để xem nhanh từng tựa game
-            </p>
-          </aside>
+          <div id="home-hero-copy" class="hero-copy"></div>
+          <aside id="hero-deck" class="cartridge-deck" aria-label="Băng game nổi bật"></aside>
         </div>
       </section>
 
-      <!-- ==================================================================
-           VINTAGE PRESS MARQUEE STRIP
-           ================================================================== -->
       <div class="marquee-strip" aria-hidden="true">
         <div class="marquee-track">
           <div class="marquee-group">
@@ -258,181 +65,26 @@
         </div>
       </div>
 
-      <!-- ==================================================================
-           GAME CATALOG SECTION (#games)
-           ================================================================== -->
-      <section id="games" class="section">
-        <div class="container">
-          <header class="section-header">
-            <span class="section-eyebrow" data-i18n="games-eyebrow">
-              CATALOGUE BĂNG GAME • TẢI TRỰC TIẾP TRÊN CH PLAY
-            </span>
-            <h2 class="section-title" data-i18n="games-title">Kho Sản Phẩm Đã Phát Hành</h2>
-            <p class="section-subtitle" data-i18n="games-subtitle">
-              Mỗi tựa game là một cuốn băng nhỏ được đội ngũ hai người tự tay thiết kế luật chơi, cân bằng chỉ số và lập trình tỉ mỉ cho thiết bị Android.
-            </p>
-          </header>
-
-          <div class="catalog-toolbar">
-            <div id="filter-tabs" class="filter-tabs" role="group" aria-label="Lọc theo thể loại"></div>
-            <span class="stamp-pill stamp-pill--green">ANDROID 7.1+ • GOOGLE PLAY</span>
-          </div>
-
-          <div id="games-grid" class="games-grid"></div>
-
-          <div class="store-callout">
-            <div class="store-callout-copy">
-              <div class="store-callout-eyebrow" data-i18n="store-banner-eyebrow">
-                GOOGLE PLAY DEVELOPER STORE
-              </div>
-              <h3 class="store-callout-title" data-i18n="store-banner-title">
-                Khám Phá Toàn Bộ Hệ Sinh Thái Trên CH Play
-              </h3>
-              <p class="store-callout-desc" data-i18n="store-banner-desc">
-                Theo dõi trang nhà phát triển chính thức của The Call Interactive để nhận cập nhật phiên bản mới và các tựa game sắp ra mắt.
-              </p>
-            </div>
-            <a
-              class="btn btn-store"
-              href="https://play.google.com/store/apps/dev?id=5065323969965213705"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                <path d="M3.6 2.3a1.5 1.5 0 0 0-.6 1.2v17a1.5 1.5 0 0 0 .6 1.2l.1.1 9.5-9.5v-.2L3.7 2.2l-.1.1zm12.8 12.9-3.2-3.2v-.2l3.2-3.2.1.1 3.8 2.1c1.1.6 1.1 1.6 0 2.2l-3.8 2.1-.1.1zm-3.3-3.1-9.4 9.4c.4.3 1 .3 1.7-.1l10.9-6.2-3.2-3.1zm0-.2 3.2-3.1L5.4 2.6c-.7-.4-1.3-.4-1.7-.1l9.4 9.4z" />
-              </svg>
-              <span data-i18n="store-banner-btn">Mở Trang Nhà Phát Triển CH Play</span>
-            </a>
-          </div>
-        </div>
+      <section class="section">
+        <div id="home-spotlight" class="container"></div>
       </section>
 
-      <!-- ==================================================================
-           STUDIO CRAFT / BLUEPRINT SECTION (#about)
-           ================================================================== -->
-      <section id="about" class="section section--kraft">
-        <div class="container">
-          <header class="section-header">
-            <span class="section-eyebrow" data-i18n="about-eyebrow">
-              SỔ TAY CHẾ TÁC • GAME DESIGN & ENGINEERING
-            </span>
-            <h2 class="section-title" data-i18n="about-title">Triết Lý Làm Game Thủ Công</h2>
-            <p class="section-subtitle" data-i18n="about-subtitle">
-              Giữa thời đại game công nghiệp, chúng tôi chọn nhịp làm việc tinh gọn của một xưởng game hai thành viên: lấy cảm giác chơi đã tay và chiều sâu hệ thống làm trọng tâm.
-            </p>
-          </header>
-
-          <div id="pillars-grid" class="pillars-grid"></div>
-          <div id="stats-scoreboard" class="stats-scoreboard"></div>
-        </div>
-      </section>
-
-      <!-- ==================================================================
-           TEAM MEMBERS — VINTAGE RPG CHARACTER SHEETS (#team)
-           ================================================================== -->
-      <section id="team" class="section">
-        <div class="container">
-          <header class="section-header section-header--center">
-            <span class="section-eyebrow" data-i18n="team-eyebrow">
-              CHARACTER SELECT • ĐỘI NGŨ SÁNG LẬP
-            </span>
-            <h2 class="section-title" data-i18n="team-title">Những Người Đứng Sau Cuộc Gọi</h2>
-            <p class="section-subtitle" data-i18n="team-subtitle">
-              Một người kiến tạo luật chơi, cảm xúc và cân bằng; một người biến từng bản vẽ thiết kế thành mã nguồn mượt mà trên hàng triệu máy Android.
-            </p>
-          </header>
-
-          <div id="team-grid" class="team-grid"></div>
-        </div>
+      <section class="section section--kraft">
+        <div id="home-explore" class="container"></div>
       </section>
     </main>
 
-    <!-- ====================================================================
-         FOOTER (VINTAGE PRINT COLOPHON)
-         ==================================================================== -->
-    <footer id="contact" class="site-footer">
-      <div class="container">
-        <div class="footer-grid">
-          <div>
-            <div class="footer-brand">
-              <img
-                src="https://play-lh.googleusercontent.com/IJbOYUBxgPU2CIWf_pXxaEg8gSngSeLkNoCCzj0sP0-Rpz0b9vzUQ77mbs8kGBVfceXY=s188-rw"
-                alt="The Call Interactive logo"
-                referrerpolicy="no-referrer"
-                onerror="this.onerror=null;this.src='assets/favicon.svg'"
-              />
-              <div>
-                <div class="footer-brand-name">The Call Interactive</div>
-                <div class="brand-motto" style="color: #E8A849;">Play Without Limits</div>
-              </div>
-            </div>
-            <p class="footer-tagline" data-i18n="footer-tagline">
-              Indie Game Studio — Play Without Limits. Chế tác trò chơi di động giàu cá tính từ bản phác thảo đầu tiên đến kho ứng dụng Google Play.
-            </p>
-          </div>
+    <footer id="site-footer"></footer>
 
-          <div>
-            <h3 class="footer-col-title" data-i18n="footer-links-title">Điều Hướng</h3>
-            <ul class="footer-links">
-              <li><a href="#top">The Call Interactive</a></li>
-              <li><a href="#games" data-i18n="nav-games">Kho Game</a></li>
-              <li><a href="#about" data-i18n="nav-about">Giới Thiệu</a></li>
-              <li><a href="#team" data-i18n="nav-team">Thành Viên</a></li>
-            </ul>
-          </div>
-
-          <div>
-            <h3 class="footer-col-title" data-i18n="footer-store-title">Phát Hành Hiện Tại</h3>
-            <p class="footer-store-note" data-i18n="footer-store-note">
-              Tất cả sản phẩm của The Call Interactive hiện chỉ phát hành chính thức trên Google Play (CH Play). Hỗ trợ Android 7.1 trở lên.
-            </p>
-            <a
-              class="btn btn-primary btn-sm"
-              href="https://play.google.com/store/apps/dev?id=5065323969965213705"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <span data-i18n="footer-store-btn">Truy Cập CH Play Studio</span> ↗
-            </a>
-          </div>
-        </div>
-
-        <div class="footer-bottom">
-          <span data-i18n="footer-copyright">© 2026 The Call Interactive. Bảo lưu mọi quyền.</span>
-          <span data-i18n="footer-deploy-hint">
-            Trang web tĩnh vận hành trên GitHub Pages — tự động cập nhật sau mỗi lần push lên GitHub.
-          </span>
-        </div>
-      </div>
-    </footer>
-
-    <!-- ====================================================================
-         SCREENSHOT LIGHTBOX MODAL
-         ==================================================================== -->
-    <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="lightbox-title">
-      <div class="lightbox-dialog">
-        <div class="lightbox-top">
-          <span id="lightbox-title" class="lightbox-title">Screenshot</span>
-          <button type="button" id="lightbox-close" class="lightbox-close" data-i18n="lightbox-close">Đóng</button>
-        </div>
-        <div class="lightbox-stage">
-          <img
-            id="lightbox-img"
-            src=""
-            alt=""
-            referrerpolicy="no-referrer"
-            onerror="this.onerror=null;this.src='assets/favicon.svg'"
-          />
-        </div>
-        <div class="lightbox-nav">
-          <button type="button" id="lightbox-prev" class="btn btn-secondary btn-sm">← Ảnh trước</button>
-          <span id="lightbox-counter" class="lightbox-counter">1 / 3</span>
-          <button type="button" id="lightbox-next" class="btn btn-secondary btn-sm">Ảnh tiếp theo →</button>
-        </div>
-      </div>
-    </div>
-
-    <script src="js/data.js"></script>
-    <script src="js/main.js"></script>
+    <script defer src="js/core/state.js"></script>
+    <script defer src="js/data/studio.js"></script>
+    <script defer src="js/data/games.js"></script>
+    <script defer src="js/components/navbar.js"></script>
+    <script defer src="js/components/footer.js"></script>
+    <script defer src="js/components/lightbox.js"></script>
+    <script defer src="js/components/cartridge-deck.js"></script>
+    <script defer src="js/components/game-card.js"></script>
+    <script defer src="js/core/layout.js"></script>
+    <script defer src="js/pages/home.js"></script>
   </body>
 </html>

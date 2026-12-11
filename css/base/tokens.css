@@ -1,0 +1,35 @@
+/* Design tokens for The Call Interactive vintage studio theme */
+:root {
+  --bg-parchment: #F4ECD8;
+  --bg-ivory: #FAF5E8;
+  --bg-kraft: #EAE0C8;
+  --bg-console: #1E1815;
+  --bg-console-deep: #14100E;
+
+  --ink: #231C16;
+  --ink-muted: #5C4D3E;
+  --ink-soft: #7A6957;
+
+  --crimson: #B83B2A;
+  --crimson-dark: #932C1E;
+  --brass: #C98A2C;
+  --amber-crt: #E8A849;
+  --felt-green: #2F5D4E;
+  --felt-light: #E2EDE8;
+
+  --border-ink: 2px solid var(--ink);
+  --shadow-retro-sm: 3px 3px 0 var(--ink);
+  --shadow-retro: 4px 4px 0 var(--ink);
+  --shadow-retro-lg: 6px 6px 0 var(--ink);
+
+  --font-display: "Playfair Display", Georgia, "Times New Roman", serif;
+  --font-body: "Be Vietnam Pro", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+
+  --container-max: 1160px;
+  --transition: 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
