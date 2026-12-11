@@ -12,6 +12,7 @@
       category: "strategy",
       featured: true,
       title: "Mecha Battle Cards",
+      storePlatform: "google-play",
       storeUrl:
         "https://play.google.com/store/apps/details?id=com.thecallinteractive.mechabattlecards_game",
       icon: "https://play-lh.googleusercontent.com/5ViMh8swTQfX4zqoIq7DPE0Md_FjbbPSZ1HFuTYc4T55sgfc_QuLxFLh0FkEXw743_uTsjtBex1egED0h2Fsrw=w240-h480-rw",
@@ -146,6 +147,7 @@
       category: "puzzle",
       featured: false,
       title: "Art Puzzle",
+      storePlatform: "google-play",
       storeUrl: "https://play.google.com/store/apps/details?id=com.TheCallInteractive.ArtPuzzle",
       icon: "https://play-lh.googleusercontent.com/v2aeuBELJTlY_3nzvT9xi6tUGi1mLfhMlThVYv9DogHfNEBPE-oDgZcVE1wbRhjKIStCkFTbZ0MV8TWHYEtR=w240-h480-rw",
       screenshots: [
@@ -279,6 +281,7 @@
       category: "casual",
       featured: false,
       title: "Bonk Dog",
+      storePlatform: "google-play",
       storeUrl: "https://play.google.com/store/apps/details?id=com.TheCallInteractive.BonkDog",
       icon: "https://play-lh.googleusercontent.com/ZLotluE3THu-FRgg1DCB-Pf2De7M9L9ONcvrhlm8r8uFCysjVFgRoSJvlMd2nhBg7QcrNXt2Wbin-nj-V4hsSAA=w240-h480-rw",
       screenshots: [
@@ -412,6 +415,7 @@
       category: "puzzle",
       featured: false,
       title: "Animal Link Evolution",
+      storePlatform: "google-play",
       storeUrl:
         "https://play.google.com/store/apps/details?id=com.thecallinteractive.animallinkevolution",
       icon: "https://play-lh.googleusercontent.com/-3e3V5CjX_XpousDdqMTAQOH6wLidrjoBe87HghyIOjl00Bf3JARKFn9bXBWzr5nKKQW1pZ_7z-O5GCq56Vr=w240-h480-rw",

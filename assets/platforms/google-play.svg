@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" role="img" aria-label="Google Play">
+  <defs>
+    <clipPath id="gp-prism">
+      <path d="M9.6 4.4L41.2 22.4C42.6 23.2 42.6 24.8 41.2 25.6L9.6 43.6C8.0 44.5 6.5 43.6 6.5 41.8V6.2C6.5 4.4 8.0 3.5 9.6 4.4Z" />
+    </clipPath>
+  </defs>
+  <g clip-path="url(#gp-prism)">
+    <!-- Blue left facet -->
+    <polygon points="0,0 30,24 0,48" fill="#4285F4" />
+    <!-- Green top facet -->
+    <polygon points="4.5,2 4.5,0 48,0 48,22 26.5,24" fill="#34A853" />
+    <!-- Red bottom facet -->
+    <polygon points="4.5,46 26.5,24 48,26 48,48 4.5,48" fill="#EA4335" />
+    <!-- Yellow right facet -->
+    <polygon points="26.5,24 44,6.5 48,6.5 48,41.5 44,41.5" fill="#FBBC04" />
+  </g>
+</svg>

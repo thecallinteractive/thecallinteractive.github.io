@@ -8,6 +8,7 @@
     name: "The Call Interactive",
     motto: "Play Without Limits",
     est: "EST. 2026",
+    storePlatform: "google-play",
     storeUrl: "https://play.google.com/store/apps/dev?id=5065323969965213705",
     avatarUrl:
       "https://play-lh.googleusercontent.com/IJbOYUBxgPU2CIWf_pXxaEg8gSngSeLkNoCCzj0sP0-Rpz0b9vzUQ77mbs8kGBVfceXY=s188-rw",

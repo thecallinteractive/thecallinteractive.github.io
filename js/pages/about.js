@@ -40,7 +40,7 @@
               <p>${esc(card.desc)}</p>
               <div style="margin-top: auto; padding-top: 8px;">
                 <a class="${btnClass}" href="${esc(card.ctaUrl)}" ${targetAttr}>
-                  ${isExternal ? TCI.PLAY_STORE_ICON : ""}
+                  ${isExternal ? TCI.renderStoreLogo(card.ctaUrl) : ""}
                   <span>${esc(card.ctaLabel)}</span>
                 </a>
               </div>

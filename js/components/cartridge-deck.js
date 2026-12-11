@@ -69,7 +69,7 @@
             target="_blank"
             rel="noopener noreferrer"
           >
-            ${TCI.PLAY_STORE_ICON}
+            ${TCI.renderStoreLogo(game)}
             <span>${esc(copy.deckPlayBtn)}</span>
           </a>
         </div>

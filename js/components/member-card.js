@@ -89,13 +89,13 @@
                 <div class="character-photo-frame">
                   <img
                     src="${esc(member.photo)}"
-                    alt="${esc(member.role[lang])}"
+                    alt="${esc(member.name[lang])} — ${esc(member.role[lang])}"
                     style="object-position: ${esc(member.photoPosition)};"
                   />
                 </div>
                 <div class="character-polaroid-caption">
+                  <span>${esc(member.name[lang])}</span>
                   <span>${esc(member.role[lang])}</span>
-                  <span>${esc(member.playerSlot)}</span>
                 </div>
               </div>
 

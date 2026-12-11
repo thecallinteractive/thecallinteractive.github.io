@@ -13,6 +13,7 @@
     const gp = TCI.data.studio[lang].gamesPage;
     const esc = TCI.escapeHtml;
     const featured = game.featured ? "is-featured" : "";
+    const platform = TCI.resolveStorePlatform(game);
 
     return `
       <article class="spotlight-card ${featured}">
@@ -42,13 +43,14 @@
               ${esc(gp.detailBtn)} →
             </a>
             <a
-              class="btn btn-primary btn-sm"
+              class="btn btn-platform-icon btn-sm"
               href="${esc(game.storeUrl)}"
               target="_blank"
               rel="noopener noreferrer"
-              aria-label="${esc(game.title)} CH Play"
+              title="${esc(game.title)} — ${esc(platform.name)}"
+              aria-label="${esc(game.title)} — ${esc(platform.name)}"
             >
-              ${TCI.PLAY_STORE_ICON}
+              ${TCI.renderStoreLogo(game, { bare: true })}
             </a>
           </div>
         </div>
@@ -108,7 +110,7 @@
             target="_blank"
             rel="noopener noreferrer"
           >
-            ${TCI.PLAY_STORE_ICON}
+            ${TCI.renderStoreLogo(game)}
             <span>${esc(gp.downloadBtn)}</span>
           </a>
         </div>

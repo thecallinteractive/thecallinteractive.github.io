@@ -23,7 +23,7 @@
         <p class="hero-desc">${esc(hero.desc)}</p>
         <div class="hero-cta-row">
           <a class="btn btn-primary" href="${esc(studio.storeUrl)}" target="_blank" rel="noopener noreferrer">
-            ${TCI.PLAY_STORE_ICON}
+            ${TCI.renderStoreLogo(studio)}
             <span>${esc(hero.primaryBtn)}</span>
           </a>
           <a class="btn btn-secondary" href="games.html">
@@ -75,8 +75,14 @@
             <h3 class="explore-title">${esc(home.teamCardTitle)}</h3>
             <p class="explore-desc">${esc(home.teamCardDesc)}</p>
             <div class="explore-avatars">
-              <img class="explore-avatar-thumb" src="assets/team/game-designer.png" alt="Game Designer" style="object-position: 45% 20%;" />
-              <img class="explore-avatar-thumb" src="assets/team/game-developer.png" alt="Game Developer" style="object-position: 55% 22%;" />
+              <div class="explore-member-pill">
+                <img class="explore-avatar-thumb" src="assets/team/game-designer.png" alt="NongNong — Game Designer" style="object-position: 45% 20%;" />
+                <span>NongNong</span>
+              </div>
+              <div class="explore-member-pill">
+                <img class="explore-avatar-thumb" src="assets/team/game-developer.png" alt="LaOcH — Game Developer" style="object-position: 55% 22%;" />
+                <span>LaOcH</span>
+              </div>
             </div>
             <div class="explore-action">
               <a class="btn btn-secondary btn-sm" href="team.html">${esc(home.teamCardBtn)}</a>

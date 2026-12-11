@@ -15,8 +15,8 @@
           en: "Game Designer"
         },
         name: {
-          vi: "Game Designer",
-          en: "Game Designer"
+          vi: "NongNong",
+          en: "NongNong"
         },
         photo: "assets/team/game-designer.png",
         photoPosition: "45% 20%",
@@ -64,8 +64,8 @@
           en: "Game Developer"
         },
         name: {
-          vi: "Game Developer",
-          en: "Game Developer"
+          vi: "LaOcH",
+          en: "LaOcH"
         },
         photo: "assets/team/game-developer.png",
         photoPosition: "55% 22%",

@@ -85,7 +85,7 @@
           <p class="store-callout-desc">${esc(gp.storeBannerDesc)}</p>
         </div>
         <a class="btn btn-store" href="${esc(studio.storeUrl)}" target="_blank" rel="noopener noreferrer">
-          ${TCI.PLAY_STORE_ICON}
+          ${TCI.renderStoreLogo(studio)}
           <span>${esc(gp.storeBannerBtn)}</span>
         </a>
       `;

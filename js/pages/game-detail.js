@@ -129,7 +129,7 @@
           <div class="detail-cta-group">
             <a class="btn btn-secondary btn-sm" href="games.html">${esc(dp.backToCatalog)}</a>
             <a class="btn btn-primary" href="${esc(game.storeUrl)}" target="_blank" rel="noopener noreferrer">
-              ${TCI.PLAY_STORE_ICON}
+              ${TCI.renderStoreLogo(game)}
               <span>${esc(dp.downloadBtn)}</span>
             </a>
           </div>

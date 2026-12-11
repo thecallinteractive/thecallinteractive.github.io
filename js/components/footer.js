@@ -54,7 +54,7 @@
               target="_blank"
               rel="noopener noreferrer"
             >
-              ${TCI.PLAY_STORE_ICON}
+              ${TCI.renderStoreLogo(studio)}
               <span>${esc(ft.storeBtn)}</span>
             </a>
           </div>
