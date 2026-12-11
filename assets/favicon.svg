@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="The Call Interactive">
+  <rect x="2" y="2" width="60" height="60" rx="10" fill="#F4ECD8" stroke="#231C16" stroke-width="4"/>
+  <rect x="7" y="7" width="50" height="50" rx="6" fill="none" stroke="#231C16" stroke-width="1.5" stroke-dasharray="3 2"/>
+  <circle cx="32" cy="32" r="20" fill="#B83B2A" stroke="#231C16" stroke-width="2.5"/>
+  <text x="32" y="39" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-weight="bold" font-size="22" fill="#FAF5E8" letter-spacing="-1">TC</text>
+</svg>
