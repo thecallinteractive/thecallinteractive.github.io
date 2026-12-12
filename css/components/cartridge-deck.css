@@ -90,7 +90,7 @@
   animation: pulse-dot 2s ease-in-out infinite;
 }
 
-/* Main 16:9 Stage Screen */
+/* Main 16:9 Stage Screen with Smooth Crossfade Layers */
 .deck-screen {
   position: relative;
   z-index: 2;
@@ -103,28 +103,31 @@
   cursor: zoom-in;
 }
 
+.deck-screen-layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transform: scale(1.06);
+  transition: opacity 0.65s var(--ease-spring), transform 0.9s var(--ease-spring);
+  will-change: opacity, transform;
+}
+
+.deck-screen-layer.is-visible {
+  opacity: 1;
+  transform: scale(1.01);
+}
+
+.deck-screen:hover .deck-screen-layer.is-visible {
+  transform: scale(1.055);
+}
+
 .deck-screen-img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transform: scale(1.01);
-  transition: transform 0.6s var(--ease-out), opacity 0.35s ease;
-  animation: stage-fade-in 0.45s var(--ease-out);
-}
-
-.deck-screen:hover .deck-screen-img {
-  transform: scale(1.05);
-}
-
-@keyframes stage-fade-in {
-  from {
-    opacity: 0.25;
-    transform: scale(1.05);
-  }
-  to {
-    opacity: 1;
-    transform: scale(1.01);
-  }
 }
 
 .deck-screen::after {
@@ -259,15 +262,32 @@
   flex: 1;
 }
 
+.deck-game-info.is-swapping,
+.deck-summary-row.is-swapping {
+  animation: deck-content-swap 0.45s var(--ease-spring) both;
+}
+
+@keyframes deck-content-swap {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
 .deck-game-icon {
   width: 58px;
   height: 58px;
   border-radius: 14px;
-  border: 2px solid rgba(var(--stage-rgb), 0.65);
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45), 0 0 20px rgba(var(--stage-rgb), 0.25);
+  border: 2px solid var(--stage-accent);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45), 0 0 22px var(--stage-glow);
   object-fit: cover;
   flex-shrink: 0;
   background: var(--bg-deep);
+  transition: border-color var(--transition-slow), box-shadow var(--transition-slow), transform 0.45s var(--ease-spring);
 }
 
 .deck-game-title {

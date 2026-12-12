@@ -1,4 +1,30 @@
 /* Design tokens for The Call Interactive — Dark Cinematic Indie Game Studio */
+
+/* Register typed custom properties so per-game colors & glows smoothly morph instead of snapping */
+@property --stage-accent {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #ff4d3d;
+}
+
+@property --stage-accent-2 {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #ffb02e;
+}
+
+@property --stage-glow {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: rgba(255, 77, 61, 0.32);
+}
+
+@property --stage-glow-2 {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: rgba(255, 176, 46, 0.18);
+}
+
 :root {
   /* Core Obsidian Surfaces */
   --bg-void: #08090f;
@@ -23,8 +49,8 @@
   --stage-accent: #ff4d3d;
   --stage-accent-2: #ffb02e;
   --stage-rgb: 255, 77, 61;
-  --stage-glow: rgba(255, 77, 61, 0.28);
-  --stage-glow-2: rgba(255, 176, 46, 0.16);
+  --stage-glow: rgba(255, 77, 61, 0.32);
+  --stage-glow-2: rgba(255, 176, 46, 0.18);
 
   --emerald: #2ee69a;
   --emerald-soft: rgba(46, 230, 154, 0.14);
@@ -35,8 +61,8 @@
   --border-accent: 1px solid rgba(var(--stage-rgb), 0.45);
 
   --shadow-card: 0 18px 44px rgba(0, 0, 0, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.06);
-  --shadow-card-hover: 0 26px 64px rgba(0, 0, 0, 0.62), 0 0 36px rgba(var(--stage-rgb), 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.12);
-  --shadow-btn: 0 10px 28px rgba(var(--stage-rgb), 0.34);
+  --shadow-card-hover: 0 26px 64px rgba(0, 0, 0, 0.62), 0 0 36px var(--stage-glow), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  --shadow-btn: 0 10px 28px var(--stage-glow);
 
   /* Typography */
   --font-display: "Space Grotesk", "Be Vietnam Pro", system-ui, -apple-system, sans-serif;
@@ -52,6 +78,14 @@
 
   --container-max: 1200px;
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
-  --transition: 0.28s cubic-bezier(0.22, 1, 0.36, 1);
-  --transition-slow: 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-spring: cubic-bezier(0.16, 1, 0.3, 1);
+  --transition: 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+  --transition-slow: 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* Smoothly animate registered theme color properties globally */
+  transition:
+    --stage-accent 0.75s cubic-bezier(0.22, 1, 0.36, 1),
+    --stage-accent-2 0.75s cubic-bezier(0.22, 1, 0.36, 1),
+    --stage-glow 0.75s cubic-bezier(0.22, 1, 0.36, 1),
+    --stage-glow-2 0.75s cubic-bezier(0.22, 1, 0.36, 1);
 }

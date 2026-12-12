@@ -184,11 +184,31 @@
 }
 
 .skill-bar-fill {
+  position: relative;
   height: 100%;
   border-radius: 999px;
   background: linear-gradient(90deg, var(--card-accent, var(--stage-accent)), var(--card-accent-2, var(--stage-accent-2)));
   box-shadow: 0 0 14px rgba(var(--card-rgb, var(--stage-rgb)), 0.55);
-  animation: skill-fill 0.75s var(--ease-out);
+  overflow: hidden;
+  animation: skill-fill 0.85s var(--ease-spring) both;
+}
+
+.skill-bar-fill::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.35), transparent);
+  transform: translateX(-100%);
+  animation: skill-sheen 2.4s ease-in-out infinite;
+}
+
+@keyframes skill-sheen {
+  0% {
+    transform: translateX(-100%);
+  }
+  55%, 100% {
+    transform: translateX(180%);
+  }
 }
 
 @keyframes skill-fill {

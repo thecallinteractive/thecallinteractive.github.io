@@ -92,8 +92,8 @@
       scoreboardEl.innerHTML = about.stats[lang]
         .map(
           (st, idx) => `
-          <div class="stat-cell" data-reveal data-reveal-delay="${idx * 70}">
-            <div class="stat-value">${esc(st.value)}</div>
+          <div class="stat-cell" data-reveal data-reveal-delay="${idx * 75}">
+            <div class="stat-value" data-counter>${esc(st.value)}</div>
             <div class="stat-label">${esc(st.label)}</div>
           </div>`
         )
@@ -112,13 +112,24 @@
 
       notebookEl.innerHTML = `
         <div class="subtab-bar" role="tablist">${tabsHtml}</div>
-        <div class="notebook-panel">${renderPanel(lang)}</div>
+        <div class="notebook-panel anim-panel-enter" id="about-panel-body">${renderPanel(lang)}</div>
       `;
 
       notebookEl.querySelectorAll("[data-about-tab]").forEach((btn) => {
         btn.addEventListener("click", () => {
-          activeTab = btn.dataset.aboutTab || "philosophy";
-          renderAboutPage();
+          const nextTab = btn.dataset.aboutTab || "philosophy";
+          if (nextTab === activeTab) return;
+          activeTab = nextTab;
+          notebookEl.querySelectorAll("[data-about-tab]").forEach((b) => {
+            b.classList.toggle("is-active", b.dataset.aboutTab === activeTab);
+          });
+          const panel = document.getElementById("about-panel-body");
+          if (panel) {
+            panel.classList.remove("anim-panel-enter");
+            void panel.offsetWidth;
+            panel.innerHTML = renderPanel(TCI.getLang());
+            panel.classList.add("anim-panel-enter");
+          }
         });
       });
     }

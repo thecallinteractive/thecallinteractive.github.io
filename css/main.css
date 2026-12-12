@@ -1,15 +1,15 @@
-@import url("base/tokens.css");
-@import url("base/reset.css");
-@import url("base/buttons.css");
+@import url("base/tokens.css?v=2");
+@import url("base/reset.css?v=2");
+@import url("base/buttons.css?v=2");
 
-@import url("components/navbar.css");
-@import url("components/footer.css");
-@import url("components/tabs.css");
-@import url("components/cards.css");
-@import url("components/cartridge-deck.css");
-@import url("components/lightbox.css");
+@import url("components/navbar.css?v=2");
+@import url("components/footer.css?v=2");
+@import url("components/tabs.css?v=2");
+@import url("components/cards.css?v=2");
+@import url("components/cartridge-deck.css?v=2");
+@import url("components/lightbox.css?v=2");
 
-@import url("pages/home.css");
-@import url("pages/game-detail.css");
-@import url("pages/team.css");
-@import url("pages/about.css");
+@import url("pages/home.css?v=2");
+@import url("pages/game-detail.css?v=2");
+@import url("pages/team.css?v=2");
+@import url("pages/about.css?v=2");

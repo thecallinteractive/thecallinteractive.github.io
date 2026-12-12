@@ -74,6 +74,10 @@
 
       gridEl.className = `games-grid ${pageState.view === "list" ? "is-list" : ""}`;
       gridEl.innerHTML = list.map((g, idx) => TCI.components.catalogCardHtml(g, idx)).join("");
+      gridEl.querySelectorAll(".game-card").forEach((card, idx) => {
+        card.classList.add("is-revealed", "anim-card-pop");
+        card.style.animationDelay = `${idx * 65}ms`;
+      });
     }
 
     const storeBannerEl = document.getElementById("games-store-callout");

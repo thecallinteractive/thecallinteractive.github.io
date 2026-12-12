@@ -1,4 +1,4 @@
-/* Global Reset, Obsidian Studio Atmosphere, Typography & Reveal Primitives */
+/* Global Reset, Obsidian Studio Atmosphere, Typography & Cinematic Motion Primitives */
 *,
 *::before,
 *::after {
@@ -21,15 +21,14 @@ body {
   line-height: 1.62;
   background-color: var(--bg-void);
   background-image:
-    radial-gradient(ellipse 80% 50% at 50% -12%, rgba(var(--stage-rgb), 0.14), transparent 64%),
-    linear-gradient(to right, rgba(255, 255, 255, 0.024) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.024) 1px, transparent 1px);
+    radial-gradient(ellipse 80% 52% at 50% -10%, var(--stage-glow), transparent 64%),
+    linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
   background-size: 100% 100%, 48px 48px, 48px 48px;
   background-attachment: fixed, scroll, scroll;
   overflow-x: clip;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  transition: background-color var(--transition-slow);
 }
 
 main {
@@ -50,7 +49,7 @@ body::before {
 }
 
 ::selection {
-  background: rgba(var(--stage-rgb), 0.36);
+  background: var(--stage-glow);
   color: #ffffff;
 }
 
@@ -93,7 +92,7 @@ button {
 
 .section--kraft {
   background:
-    radial-gradient(ellipse 60% 80% at 85% 20%, rgba(var(--stage-rgb), 0.08), transparent 70%),
+    radial-gradient(ellipse 60% 80% at 85% 20%, var(--stage-glow-2), transparent 70%),
     linear-gradient(180deg, rgba(19, 22, 36, 0.72) 0%, rgba(11, 13, 21, 0.88) 100%);
   border-top: var(--border-subtle);
   border-bottom: var(--border-subtle);
@@ -124,7 +123,6 @@ button {
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--stage-accent);
-  transition: color var(--transition-slow);
 }
 
 .section-eyebrow::before {
@@ -161,6 +159,11 @@ button {
   --my: 50%;
 }
 
+/* Disable CSS transform transition while pointer is actively driving 3D tilt so lerp stays silky 60fps */
+[data-tilt].is-tilting {
+  transition: border-color var(--transition), box-shadow var(--transition) !important;
+}
+
 .tilt-glare {
   position: absolute;
   inset: 0;
@@ -169,48 +172,74 @@ button {
   z-index: 4;
   opacity: 0;
   background: radial-gradient(
-    420px circle at var(--mx, 50%) var(--my, 50%),
-    rgba(var(--card-rgb, var(--stage-rgb)), 0.18),
-    rgba(255, 255, 255, 0.05) 35%,
-    transparent 65%
+    460px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(var(--card-rgb, var(--stage-rgb)), 0.22),
+    rgba(255, 255, 255, 0.06) 35%,
+    transparent 68%
   );
-  transition: opacity 0.35s var(--ease-out);
+  transition: opacity 0.4s var(--ease-out);
 }
 
 [data-tilt]:hover .tilt-glare {
   opacity: 1;
 }
 
-/* Scroll Reveal */
+/* Smooth Scroll Reveal */
 [data-reveal] {
   opacity: 0;
-  transform: translateY(22px);
-  transition: opacity 0.65s var(--ease-out), transform 0.65s var(--ease-out);
+  transform: translateY(28px) scale(0.985);
+  transition:
+    opacity 0.72s var(--ease-spring),
+    transform 0.72s var(--ease-spring);
 }
 
 [data-reveal].is-revealed {
   opacity: 1;
-  transform: translateY(0);
+  transform: translateY(0) scale(1);
 }
 
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
+/* Smooth Panel & Card Entrance Animations */
+@keyframes panel-enter {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+    filter: blur(4px);
   }
-
-  [data-reveal] {
+  to {
     opacity: 1;
-    transform: none;
-    transition: none;
+    transform: translateY(0);
+    filter: blur(0);
   }
+}
 
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
+@keyframes hero-rise {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
   }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes card-pop {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.anim-panel-enter {
+  animation: panel-enter 0.42s var(--ease-spring) both;
+}
+
+.anim-card-pop {
+  animation: card-pop 0.48s var(--ease-spring) both;
 }
 
 @media (max-width: 640px) {

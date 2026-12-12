@@ -180,21 +180,37 @@
 
       inspectorEl.innerHTML = `
         <div class="subtab-bar" role="tablist">${tabsHtml}</div>
-        <div class="detail-panel">${renderSubPanel(game, lang, dp)}</div>
+        <div class="detail-panel anim-panel-enter" id="detail-panel-body">${renderSubPanel(game, lang, dp)}</div>
       `;
+
+      const bindGalleryClicks = () => {
+        inspectorEl.querySelectorAll("[data-shot-idx]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            TCI.components.lightbox.open(game.id, Number(btn.dataset.shotIdx) || 0);
+          });
+        });
+      };
 
       inspectorEl.querySelectorAll("[data-detail-tab]").forEach((btn) => {
         btn.addEventListener("click", () => {
-          activeSubTab = btn.dataset.detailTab || "overview";
-          renderGameDetail();
+          const nextTab = btn.dataset.detailTab || "overview";
+          if (nextTab === activeSubTab) return;
+          activeSubTab = nextTab;
+          inspectorEl.querySelectorAll("[data-detail-tab]").forEach((b) => {
+            b.classList.toggle("is-active", b.dataset.detailTab === activeSubTab);
+          });
+          const panel = document.getElementById("detail-panel-body");
+          if (panel) {
+            panel.classList.remove("anim-panel-enter");
+            void panel.offsetWidth;
+            panel.innerHTML = renderSubPanel(game, TCI.getLang(), TCI.data.studio[TCI.getLang()].detailPage);
+            panel.classList.add("anim-panel-enter");
+            bindGalleryClicks();
+          }
         });
       });
 
-      inspectorEl.querySelectorAll("[data-shot-idx]").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          TCI.components.lightbox.open(game.id, Number(btn.dataset.shotIdx) || 0);
-        });
-      });
+      bindGalleryClicks();
     }
 
     const relatedEl = document.getElementById("detail-related");

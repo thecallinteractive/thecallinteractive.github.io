@@ -20,7 +20,7 @@
         .map(
           (st) => `
           <div class="telemetry-cell">
-            <div class="telemetry-val">${esc(st.value)}</div>
+            <div class="telemetry-val" data-counter>${esc(st.value)}</div>
             <div class="telemetry-label">${esc(st.label)}</div>
           </div>`
         )
