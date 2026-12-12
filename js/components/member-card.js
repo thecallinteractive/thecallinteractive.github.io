@@ -1,5 +1,5 @@
 /**
- * Team Member Character Sheet Card with internal sub-tabs:
+ * Team Member 3D Holographic Collector Sheet Card with internal sub-tabs:
  * - profile (Hồ Sơ)
  * - skills (Kỹ Năng RPG)
  * - credits (Đóng Góp Dự Án)
@@ -9,6 +9,12 @@
 
   const TCI = window.TCI;
   const activeTabByMember = {};
+
+  function findGameIcon(gameId) {
+    const games = TCI.data.games || [];
+    const match = games.find((g) => g.id === gameId);
+    return match ? match.icon : "assets/favicon.svg";
+  }
 
   function renderPanelHtml(member, activeTab, lang) {
     const esc = TCI.escapeHtml;
@@ -20,7 +26,7 @@
           <div class="skill-row">
             <div class="skill-head">
               <span>${esc(st.label[lang])}</span>
-              <span>${st.value}/100</span>
+              <span class="skill-val">${st.value}/100</span>
             </div>
             <div class="skill-bar-track">
               <div class="skill-bar-fill" style="width: ${st.value}%"></div>
@@ -36,6 +42,13 @@
         .map(
           (cr) => `
           <div class="credit-item">
+            <img
+              class="credit-game-icon"
+              src="${esc(findGameIcon(cr.gameId))}"
+              alt=""
+              loading="lazy"
+              ${TCI.imgFallbackAttr("assets/favicon.svg")}
+            />
             <div>
               <a class="credit-game" href="game.html?id=${esc(cr.gameId)}">${esc(cr.gameTitle)} →</a>
               <div class="credit-role">${esc(cr.role[lang])}</div>
@@ -66,9 +79,12 @@
     const esc = TCI.escapeHtml;
 
     el.innerHTML = members
-      .map((member) => {
+      .map((member, idx) => {
         const currentTab = activeTabByMember[member.id] || "profile";
         const tabKeys = ["profile", "skills", "credits"];
+        const accent = member.accent || "#FF5238";
+        const accent2 = member.accent2 || "#FFB02E";
+        const rgb = member.accentRgb || "255, 82, 56";
 
         const tabButtons = tabKeys
           .map((key) => {
@@ -78,9 +94,21 @@
           .join("");
 
         return `
-          <article class="character-card">
+          <article
+            class="character-card"
+            style="--card-accent: ${esc(accent)}; --card-accent-2: ${esc(accent2)}; --card-rgb: ${esc(rgb)};"
+            data-tilt
+            data-tilt-max="4"
+            data-reveal
+            data-reveal-delay="${idx * 90}"
+          >
+            <span class="tilt-glare" aria-hidden="true"></span>
+
             <div class="character-topbar">
-              <span>${esc(member.playerSlot)}</span>
+              <span class="character-slot-pill">
+                <span class="character-slot-dot" aria-hidden="true"></span>
+                <span>${esc(member.playerSlot)}</span>
+              </span>
               <span class="character-slot-badge">THE CALL INTERACTIVE</span>
             </div>
 
@@ -95,7 +123,7 @@
                 </div>
                 <div class="character-polaroid-caption">
                   <span>${esc(member.name[lang])}</span>
-                  <span>${esc(member.role[lang])}</span>
+                  <span class="character-role-pill">${esc(member.role[lang])}</span>
                 </div>
               </div>
 
@@ -113,5 +141,10 @@
         TCI.components.renderMemberCards(mountId);
       });
     });
+
+    if (TCI.fx) {
+      TCI.fx.initTilt(el);
+      TCI.fx.initReveal(el);
+    }
   };
 })();

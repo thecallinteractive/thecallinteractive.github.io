@@ -63,7 +63,7 @@
   const PLAY_STORE_ICON = renderStoreLogo("google-play");
 
   const FALLBACK_SVG =
-    "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 320 180'%3E%3Crect width='320' height='180' fill='%231E1815'/%3E%3Crect x='12' y='12' width='296' height='156' fill='none' stroke='%23C98A2C' stroke-width='2' stroke-dasharray='6 4'/%3E%3Ctext x='160' y='96' text-anchor='middle' fill='%23FAF5E8' font-family='monospace' font-size='14'%3ETHE CALL INTERACTIVE%3C/text%3E%3C/svg%3E";
+    "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 320 180'%3E%3Crect width='320' height='180' fill='%230D0F18'/%3E%3Crect x='12' y='12' width='296' height='156' rx='10' fill='none' stroke='%23FF5238' stroke-opacity='0.5' stroke-width='2'/%3E%3Ctext x='160' y='96' text-anchor='middle' fill='%23F6F4EF' font-family='monospace' font-size='13' letter-spacing='2'%3ETHE CALL INTERACTIVE%3C/text%3E%3C/svg%3E";
 
   window.TCI = {
     data: {},

@@ -1,75 +1,110 @@
-/* Team Page (team.html) — Character Cards with Internal Sub-Tabs */
+/* Team Page (team.html) — 3D Holographic Collector Character Cards */
 .team-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 28px;
+  gap: 30px;
 }
 
 .character-card {
-  background: var(--bg-ivory);
-  border: var(--border-ink);
-  border-radius: var(--radius-md);
-  box-shadow: var(--shadow-retro-lg);
+  position: relative;
+  background: linear-gradient(160deg, rgba(24, 27, 43, 0.9) 0%, rgba(11, 13, 21, 0.96) 100%);
+  border: 1px solid rgba(var(--card-rgb, var(--stage-rgb)), 0.34);
+  border-radius: var(--radius-xl);
+  box-shadow: 0 26px 64px rgba(0, 0, 0, 0.58), 0 0 44px rgba(var(--card-rgb, var(--stage-rgb)), 0.14);
   overflow: hidden;
   display: flex;
   flex-direction: column;
+  transition: border-color var(--transition), box-shadow var(--transition), transform 0.2s var(--ease-out);
+}
+
+.character-card:hover {
+  border-color: rgba(var(--card-rgb, var(--stage-rgb)), 0.65);
+  box-shadow: 0 30px 72px rgba(0, 0, 0, 0.65), 0 0 56px rgba(var(--card-rgb, var(--stage-rgb)), 0.24);
 }
 
 .character-topbar {
+  position: relative;
+  z-index: 2;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 9px 18px;
-  background: var(--ink);
-  color: var(--bg-parchment);
+  padding: 12px 22px;
+  background: rgba(8, 9, 15, 0.72);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
   font-family: var(--font-mono);
   font-size: 0.74rem;
   font-weight: 700;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.1em;
+}
+
+.character-slot-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--ink);
+}
+
+.character-slot-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--card-accent, var(--stage-accent));
+  box-shadow: 0 0 10px var(--card-accent, var(--stage-accent));
 }
 
 .character-slot-badge {
-  color: var(--amber-crt);
+  color: var(--card-accent, var(--stage-accent));
 }
 
 .character-body {
-  padding: 20px;
+  position: relative;
+  z-index: 2;
+  padding: 22px;
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 18px;
   flex: 1;
 }
 
 .character-polaroid {
-  padding: 10px 10px 14px;
-  background: #fffdf7;
-  border: var(--border-ink);
-  border-radius: 4px;
-  box-shadow: var(--shadow-retro-sm);
+  position: relative;
+  padding: 10px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: var(--radius-md);
 }
 
 .character-photo-frame {
+  position: relative;
   aspect-ratio: 4 / 3;
   overflow: hidden;
-  border: 1.5px solid var(--ink);
-  background: var(--bg-kraft);
+  border-radius: var(--radius-sm);
+  background: var(--bg-deep);
 }
 
 .character-photo-frame img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  filter: sepia(0.15) contrast(1.03) saturate(0.92);
-  transition: filter 0.35s ease, transform 0.35s ease;
+  filter: contrast(1.04) saturate(1.04);
+  transition: transform 0.6s var(--ease-out);
 }
 
 .character-card:hover .character-photo-frame img {
-  filter: sepia(0) contrast(1.02) saturate(1.02);
-  transform: scale(1.02);
+  transform: scale(1.04);
+}
+
+.character-photo-frame::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(180deg, transparent 58%, rgba(8, 9, 15, 0.75) 100%);
 }
 
 .character-polaroid-caption {
-  margin-top: 9px;
+  margin-top: 12px;
+  padding: 0 4px;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -77,144 +112,194 @@
   font-family: var(--font-mono);
   font-size: 0.74rem;
   font-weight: 700;
-  color: var(--ink-muted);
+  color: var(--ink-secondary);
+}
+
+.character-role-pill {
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: rgba(var(--card-rgb, var(--stage-rgb)), 0.16);
+  border: 1px solid rgba(var(--card-rgb, var(--stage-rgb)), 0.4);
+  color: var(--card-accent, var(--stage-accent));
 }
 
 .character-role-title {
   margin: 0;
   font-family: var(--font-display);
-  font-size: 1.55rem;
-  font-weight: 900;
-  line-height: 1.2;
+  font-size: 1.65rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+  color: var(--ink);
 }
 
 .character-class-tag {
-  margin-top: 4px;
+  margin-top: 5px;
   font-family: var(--font-mono);
-  font-size: 0.74rem;
+  font-size: 0.73rem;
   font-weight: 700;
-  color: var(--crimson);
+  color: var(--card-accent, var(--stage-accent));
   text-transform: uppercase;
-  letter-spacing: 0.05em;
+  letter-spacing: 0.08em;
 }
 
 .character-bio {
   margin: 0;
-  color: var(--ink-muted);
-  font-size: 0.93rem;
+  color: var(--ink-secondary);
+  font-size: 0.94rem;
+  line-height: 1.62;
 }
 
 .character-stats {
   display: flex;
   flex-direction: column;
-  gap: 11px;
+  gap: 14px;
 }
 
 .skill-row {
   display: flex;
   flex-direction: column;
-  gap: 5px;
+  gap: 7px;
 }
 
 .skill-head {
   display: flex;
   justify-content: space-between;
   font-family: var(--font-mono);
-  font-size: 0.74rem;
+  font-size: 0.75rem;
   font-weight: 700;
+  color: var(--ink-secondary);
+}
+
+.skill-val {
+  color: var(--card-accent, var(--stage-accent));
 }
 
 .skill-bar-track {
   height: 10px;
-  background: var(--bg-kraft);
-  border: 1.5px solid var(--ink);
-  border-radius: 2px;
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 999px;
   overflow: hidden;
 }
 
 .skill-bar-fill {
   height: 100%;
-  background: repeating-linear-gradient(
-    90deg,
-    var(--crimson) 0px,
-    var(--crimson) 10px,
-    var(--crimson-dark) 10px,
-    var(--crimson-dark) 12px
-  );
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--card-accent, var(--stage-accent)), var(--card-accent-2, var(--stage-accent-2)));
+  box-shadow: 0 0 14px rgba(var(--card-rgb, var(--stage-rgb)), 0.55);
+  animation: skill-fill 0.75s var(--ease-out);
+}
+
+@keyframes skill-fill {
+  from {
+    transform: scaleX(0);
+    transform-origin: left;
+  }
+  to {
+    transform: scaleX(1);
+    transform-origin: left;
+  }
 }
 
 .credits-list {
   display: flex;
   flex-direction: column;
-  gap: 9px;
+  gap: 10px;
 }
 
 .credit-item {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  padding: 10px 12px;
-  background: var(--bg-parchment);
-  border: 1.5px solid var(--ink);
+  gap: 12px;
+  padding: 11px 14px;
+  background: rgba(255, 255, 255, 0.035);
+  border: 1px solid rgba(255, 255, 255, 0.08);
   border-radius: var(--radius-sm);
+  transition: border-color var(--transition), background-color var(--transition);
+}
+
+.credit-item:hover {
+  border-color: rgba(var(--card-rgb, var(--stage-rgb)), 0.45);
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.credit-game-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 9px;
+  object-fit: cover;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  flex-shrink: 0;
 }
 
 .credit-game {
-  font-weight: 800;
-  font-size: 0.9rem;
+  font-weight: 700;
+  font-size: 0.92rem;
+  color: var(--ink);
+  transition: color var(--transition);
 }
 
 .credit-game:hover {
-  color: var(--crimson);
-  text-decoration: underline;
+  color: var(--card-accent, var(--stage-accent));
 }
 
 .credit-role {
-  font-size: 0.84rem;
+  font-size: 0.82rem;
   color: var(--ink-muted);
+  margin-top: 2px;
 }
 
-/* Duo Workflow strip */
+/* Connected Duo Workflow Strip */
 .workflow-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 20px;
+  gap: 22px;
 }
 
 .workflow-step {
-  background: var(--bg-ivory);
-  border: var(--border-ink);
-  border-radius: var(--radius-md);
-  padding: 20px;
-  box-shadow: var(--shadow-retro);
+  position: relative;
+  background: linear-gradient(160deg, rgba(24, 27, 43, 0.86) 0%, rgba(12, 14, 23, 0.94) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: var(--radius-lg);
+  padding: 24px;
+  box-shadow: var(--shadow-card);
+  transition: border-color var(--transition), transform var(--transition);
+}
+
+.workflow-step:hover {
+  border-color: rgba(var(--stage-rgb), 0.45);
+  transform: translateY(-4px);
 }
 
 .workflow-num {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 36px;
-  height: 36px;
+  width: 40px;
+  height: 40px;
   font-family: var(--font-mono);
-  font-weight: 700;
-  background: var(--crimson);
-  color: var(--bg-ivory);
-  border: var(--border-ink);
-  border-radius: var(--radius-sm);
+  font-weight: 800;
+  font-size: 0.88rem;
+  background: linear-gradient(135deg, var(--stage-accent), var(--stage-accent-2));
+  color: #090a10;
+  border-radius: 10px;
+  box-shadow: 0 8px 20px rgba(var(--stage-rgb), 0.34);
 }
 
 .workflow-title {
-  margin: 12px 0 6px;
+  margin: 14px 0 8px;
   font-family: var(--font-display);
-  font-size: 1.2rem;
+  font-size: 1.24rem;
   font-weight: 800;
+  color: var(--ink);
 }
 
 .workflow-desc {
   margin: 0;
-  font-size: 0.9rem;
+  font-size: 0.92rem;
   color: var(--ink-muted);
+  line-height: 1.6;
 }
 
 @media (max-width: 900px) {

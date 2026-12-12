@@ -1,74 +1,102 @@
-/* Retro tactile buttons, badges, and stamps */
+/* High-Craft Illuminated Buttons, Platform Badges & Status Pills */
 .btn {
+  position: relative;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 9px;
-  padding: 11px 18px;
-  border: var(--border-ink);
+  gap: 10px;
+  padding: 12px 22px;
+  border: var(--border-strong);
   border-radius: var(--radius-sm);
   font-weight: 700;
   font-size: 0.92rem;
   letter-spacing: 0.01em;
-  box-shadow: var(--shadow-retro);
-  transition: transform var(--transition), box-shadow var(--transition), background-color var(--transition);
+  overflow: hidden;
+  transition:
+    transform var(--transition),
+    box-shadow var(--transition),
+    border-color var(--transition),
+    background-color var(--transition),
+    color var(--transition);
+}
+
+.btn::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(120deg, transparent 20%, rgba(255, 255, 255, 0.22) 50%, transparent 80%);
+  transform: translateX(-130%);
+  transition: transform 0.65s var(--ease-out);
+  pointer-events: none;
+}
+
+.btn:hover::after {
+  transform: translateX(130%);
 }
 
 .btn:hover {
-  transform: translate(-2px, -2px);
-  box-shadow: var(--shadow-retro-lg);
+  transform: translateY(-2px);
 }
 
 .btn:active {
-  transform: translate(2px, 2px);
-  box-shadow: 1px 1px 0 var(--ink);
+  transform: translateY(0) scale(0.985);
 }
 
 .btn-primary {
-  background-color: var(--crimson);
-  color: var(--bg-ivory);
+  background: linear-gradient(135deg, var(--stage-accent) 0%, var(--stage-accent-2) 100%);
+  border-color: rgba(255, 255, 255, 0.22);
+  color: #0b0c12;
+  box-shadow: 0 10px 30px rgba(var(--stage-rgb), 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.35);
 }
 
 .btn-primary:hover {
-  background-color: var(--crimson-dark);
+  box-shadow: 0 16px 38px rgba(var(--stage-rgb), 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.45);
 }
 
 .btn-secondary {
-  background-color: var(--bg-ivory);
+  background: rgba(255, 255, 255, 0.05);
+  border-color: rgba(255, 255, 255, 0.14);
   color: var(--ink);
+  backdrop-filter: blur(10px);
 }
 
 .btn-secondary:hover {
-  background-color: var(--bg-kraft);
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(var(--stage-rgb), 0.55);
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.35);
 }
 
 .btn-store {
-  background-color: var(--felt-green);
-  color: var(--bg-ivory);
+  background: linear-gradient(135deg, #2ee69a 0%, #19b879 100%);
+  border-color: rgba(255, 255, 255, 0.2);
+  color: #061710;
+  box-shadow: 0 10px 30px rgba(46, 230, 154, 0.28);
 }
 
 .btn-store:hover {
-  background-color: #244a3d;
+  box-shadow: 0 16px 38px rgba(46, 230, 154, 0.42);
 }
 
 .btn-platform-icon {
-  background-color: var(--bg-console);
-  color: var(--bg-ivory);
+  background: rgba(255, 255, 255, 0.06);
+  border-color: rgba(255, 255, 255, 0.14);
+  color: var(--ink);
 }
 
 .btn-platform-icon:hover {
-  background-color: #2f2621;
+  background: rgba(var(--card-rgb, var(--stage-rgb)), 0.18);
+  border-color: rgba(var(--card-rgb, var(--stage-rgb)), 0.65);
 }
 
 .btn-sm {
-  padding: 7px 13px;
+  padding: 8px 14px;
   font-size: 0.83rem;
-  box-shadow: var(--shadow-retro-sm);
+  border-radius: 8px;
 }
 
 .btn-platform-icon.btn-sm {
-  padding: 6px 12px;
-  min-height: 35px;
+  padding: 7px 11px;
+  min-height: 36px;
 }
 
 .platform-logo-badge {
@@ -78,16 +106,16 @@
   width: 22px;
   height: 22px;
   padding: 3px;
-  border-radius: 5px;
+  border-radius: 6px;
   background: #ffffff;
-  box-shadow: inset 0 0 0 1px rgba(35, 28, 22, 0.14);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
   flex-shrink: 0;
 }
 
 .btn-sm .platform-logo-badge {
   width: 20px;
   height: 20px;
-  border-radius: 4px;
+  border-radius: 5px;
 }
 
 .platform-logo-img {
@@ -105,27 +133,51 @@
 .stamp-pill {
   display: inline-flex;
   align-items: center;
-  gap: 7px;
-  padding: 5px 11px;
+  gap: 8px;
+  padding: 6px 13px;
   font-family: var(--font-mono);
   font-size: 0.72rem;
-  font-weight: 700;
-  letter-spacing: 0.06em;
+  font-weight: 600;
+  letter-spacing: 0.09em;
   text-transform: uppercase;
-  background: var(--bg-ivory);
-  border: 1.5px solid var(--ink);
-  border-radius: 3px;
-  box-shadow: 2px 2px 0 var(--ink);
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 999px;
+  color: var(--ink-secondary);
+  backdrop-filter: blur(10px);
 }
 
 .stamp-pill--crimson {
-  background: var(--crimson);
-  color: var(--bg-ivory);
+  background: rgba(var(--stage-rgb), 0.14);
+  border-color: rgba(var(--stage-rgb), 0.42);
+  color: var(--ink);
+  box-shadow: 0 0 24px rgba(var(--stage-rgb), 0.18);
+  transition: background-color var(--transition-slow), border-color var(--transition-slow), box-shadow var(--transition-slow);
+}
+
+.stamp-pill-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--stage-accent);
+  box-shadow: 0 0 10px var(--stage-accent);
+  animation: pulse-dot 2s ease-in-out infinite;
+  flex-shrink: 0;
+}
+
+@keyframes pulse-dot {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.45;
+    transform: scale(0.75);
+  }
 }
 
 .stamp-pill--green {
-  background: var(--felt-light);
-  color: var(--felt-green);
-  border-color: var(--felt-green);
-  box-shadow: 2px 2px 0 var(--felt-green);
+  background: var(--emerald-soft);
+  color: var(--emerald);
+  border-color: rgba(46, 230, 154, 0.38);
 }

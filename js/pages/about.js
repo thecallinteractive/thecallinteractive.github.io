@@ -1,6 +1,6 @@
 /**
  * About Studio Page (about.html) controller:
- * Scoreboard + 3-Tab Vintage Studio Notebook (Philosophy, 2026 Milestones, Platforms).
+ * Telemetry Scoreboard + 3-Tab Studio Codex (Philosophy, 2026 Milestones, Platforms).
  */
 (function () {
   "use strict";
@@ -91,8 +91,8 @@
     if (scoreboardEl) {
       scoreboardEl.innerHTML = about.stats[lang]
         .map(
-          (st) => `
-          <div class="stat-cell">
+          (st, idx) => `
+          <div class="stat-cell" data-reveal data-reveal-delay="${idx * 70}">
             <div class="stat-value">${esc(st.value)}</div>
             <div class="stat-label">${esc(st.label)}</div>
           </div>`
@@ -121,6 +121,10 @@
           renderAboutPage();
         });
       });
+    }
+
+    if (TCI.fx) {
+      TCI.fx.initReveal(document);
     }
   }
 

@@ -10,6 +10,9 @@
       {
         id: "player-01",
         playerSlot: "PLAYER 01",
+        accent: "#FF5238",
+        accent2: "#FFB02E",
+        accentRgb: "255, 82, 56",
         role: {
           vi: "Game Designer",
           en: "Game Designer"
@@ -59,6 +62,9 @@
       {
         id: "player-02",
         playerSlot: "PLAYER 02",
+        accent: "#5B8CFF",
+        accent2: "#2EE69A",
+        accentRgb: "91, 140, 255",
         role: {
           vi: "Game Developer",
           en: "Game Developer"

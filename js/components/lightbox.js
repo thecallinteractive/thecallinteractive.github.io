@@ -1,5 +1,5 @@
 /**
- * Reusable Screenshot Lightbox Modal component.
+ * Reusable Cinematic Screenshot Lightbox Modal with thumbnail selector & keyboard nav.
  */
 (function () {
   "use strict";
@@ -41,11 +41,26 @@
     lbState.index = idx;
     const esc = TCI.escapeHtml;
 
+    const thumbsHtml = game.screenshots
+      .map(
+        (src, i) => `
+          <button
+            type="button"
+            class="lightbox-thumb-btn ${i === idx ? "is-active" : ""}"
+            data-lb-thumb="${i}"
+            aria-label="${esc(game.title)} screenshot ${i + 1}"
+          >
+            <img src="${esc(src)}" alt="" ${TCI.imgFallbackAttr()} />
+          </button>
+        `
+      )
+      .join("");
+
     el.innerHTML = `
       <div class="lightbox-dialog">
         <div class="lightbox-top">
           <span class="lightbox-title">${esc(game.title)} — ${esc(game.serial)}</span>
-          <button type="button" id="lb-close" class="lightbox-close">${esc(copy.close)}</button>
+          <button type="button" id="lb-close" class="lightbox-close">${esc(copy.close)} ✕</button>
         </div>
         <div class="lightbox-stage">
           <img
@@ -54,6 +69,7 @@
             ${TCI.imgFallbackAttr()}
           />
         </div>
+        <div class="lightbox-thumbs">${thumbsHtml}</div>
         <div class="lightbox-nav">
           <button type="button" id="lb-prev" class="btn btn-secondary btn-sm">← ${esc(copy.prev)}</button>
           <span class="lightbox-counter">${idx + 1} / ${total}</span>
@@ -74,6 +90,12 @@
     document.getElementById("lb-next").addEventListener("click", () => {
       lbState.index += 1;
       render();
+    });
+    el.querySelectorAll("[data-lb-thumb]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        lbState.index = Number(btn.dataset.lbThumb) || 0;
+        render();
+      });
     });
     el.onclick = (evt) => {
       if (evt.target === el) close();

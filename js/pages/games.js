@@ -1,6 +1,6 @@
 /**
  * Games Catalog Page (games.html) controller:
- * Filter tabs + Grid/List view switcher + scannable Game Cartridge Cards.
+ * Filter tabs + Grid/List view switcher + cinematic 3D Game Cards.
  */
 (function () {
   "use strict";
@@ -73,7 +73,7 @@
           : TCI.data.games.filter((g) => g.category === pageState.filter);
 
       gridEl.className = `games-grid ${pageState.view === "list" ? "is-list" : ""}`;
-      gridEl.innerHTML = list.map((g) => TCI.components.catalogCardHtml(g)).join("");
+      gridEl.innerHTML = list.map((g, idx) => TCI.components.catalogCardHtml(g, idx)).join("");
     }
 
     const storeBannerEl = document.getElementById("games-store-callout");
@@ -89,6 +89,11 @@
           <span>${esc(gp.storeBannerBtn)}</span>
         </a>
       `;
+    }
+
+    if (TCI.fx) {
+      TCI.fx.initTilt(document);
+      TCI.fx.initReveal(document);
     }
   }
 

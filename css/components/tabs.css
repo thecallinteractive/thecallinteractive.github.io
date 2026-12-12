@@ -1,8 +1,12 @@
-/* Shared breadcrumbs, page hero banners, filter bars & sub-tab navigation */
+/* Cinematic Page Banners, Breadcrumbs, Glass Filter Toolbars & Sub-Tabs */
 .page-banner {
-  padding: 36px 0 28px;
-  background-color: rgba(234, 224, 200, 0.48);
-  border-bottom: var(--border-ink);
+  position: relative;
+  padding: 52px 0 42px;
+  background:
+    radial-gradient(ellipse 65% 110% at 15% 0%, rgba(var(--stage-rgb), 0.16), transparent 65%),
+    linear-gradient(180deg, rgba(19, 22, 36, 0.7) 0%, rgba(9, 10, 16, 0.2) 100%);
+  border-bottom: var(--border-subtle);
+  overflow: hidden;
 }
 
 .breadcrumb {
@@ -11,42 +15,44 @@
   gap: 8px;
   flex-wrap: wrap;
   font-family: var(--font-mono);
-  font-size: 0.76rem;
+  font-size: 0.75rem;
   color: var(--ink-muted);
-  margin-bottom: 12px;
+  margin-bottom: 14px;
 }
 
 .breadcrumb a {
-  text-decoration: underline;
-  text-underline-offset: 3px;
+  color: var(--ink-secondary);
+  transition: color var(--transition);
 }
 
 .breadcrumb a:hover {
-  color: var(--crimson);
+  color: var(--stage-accent);
 }
 
 .breadcrumb-sep {
-  opacity: 0.5;
+  opacity: 0.35;
 }
 
 .breadcrumb-current {
-  color: var(--crimson);
+  color: var(--stage-accent);
   font-weight: 700;
 }
 
 .page-title {
-  margin: 4px 0 8px;
+  margin: 8px 0 10px;
   font-family: var(--font-display);
-  font-size: clamp(2rem, 3.8vw, 2.9rem);
-  font-weight: 900;
-  line-height: 1.12;
+  font-size: clamp(2.1rem, 4.2vw, 3.2rem);
+  font-weight: 800;
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+  color: var(--ink);
 }
 
 .page-lead {
   margin: 0;
   color: var(--ink-muted);
-  max-width: 66ch;
-  font-size: 1rem;
+  max-width: 64ch;
+  font-size: 1.02rem;
 }
 
 /* Toolbars & View Switchers */
@@ -54,9 +60,14 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 14px;
+  gap: 16px;
   flex-wrap: wrap;
-  margin-bottom: 24px;
+  margin-bottom: 30px;
+  padding: 12px 14px;
+  background: rgba(255, 255, 255, 0.03);
+  border: var(--border-subtle);
+  border-radius: var(--radius-md);
+  backdrop-filter: blur(12px);
 }
 
 .filter-tabs {
@@ -66,80 +77,90 @@
 }
 
 .filter-tab {
-  padding: 7px 14px;
+  padding: 8px 16px;
   font-family: var(--font-mono);
-  font-size: 0.8rem;
+  font-size: 0.78rem;
   font-weight: 700;
-  background: var(--bg-ivory);
-  border: var(--border-ink);
-  border-radius: var(--radius-sm);
-  box-shadow: 2px 2px 0 var(--ink);
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 999px;
+  color: var(--ink-secondary);
   transition: all var(--transition);
 }
 
 .filter-tab:hover {
-  background: var(--bg-kraft);
-  transform: translate(-1px, -1px);
+  background: rgba(255, 255, 255, 0.09);
+  border-color: rgba(var(--stage-rgb), 0.45);
+  color: var(--ink);
 }
 
 .filter-tab.is-active {
-  background: var(--ink);
-  color: var(--bg-parchment);
+  background: linear-gradient(135deg, var(--stage-accent) 0%, var(--stage-accent-2) 100%);
+  border-color: transparent;
+  color: #090a10;
+  box-shadow: 0 6px 20px rgba(var(--stage-rgb), 0.34);
 }
 
 .view-switcher {
   display: inline-flex;
-  border: var(--border-ink);
-  border-radius: var(--radius-sm);
-  overflow: hidden;
-  box-shadow: 2px 2px 0 var(--ink);
+  padding: 4px;
+  background: rgba(0, 0, 0, 0.35);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 999px;
+  gap: 4px;
 }
 
 .view-btn {
-  padding: 7px 12px;
+  padding: 6px 14px;
   font-family: var(--font-mono);
-  font-size: 0.76rem;
+  font-size: 0.74rem;
   font-weight: 700;
   border: none;
-  background: var(--bg-ivory);
+  border-radius: 999px;
+  background: transparent;
   color: var(--ink-muted);
+  transition: all var(--transition);
 }
 
-.view-btn + .view-btn {
-  border-left: var(--border-ink);
+.view-btn:hover {
+  color: var(--ink);
 }
 
 .view-btn.is-active {
-  background: var(--crimson);
-  color: var(--bg-ivory);
+  background: rgba(255, 255, 255, 0.12);
+  color: var(--ink);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.14);
 }
 
-/* Internal Sub-Tab Bar (used in game detail, team member cards, and about notebook) */
+/* Internal Sub-Tab Bar */
 .subtab-bar {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
-  border-bottom: var(--border-ink);
-  padding-bottom: 10px;
+  gap: 8px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+  padding-bottom: 14px;
 }
 
 .subtab-btn {
-  padding: 7px 13px;
+  padding: 8px 16px;
   font-family: var(--font-mono);
   font-size: 0.76rem;
   font-weight: 700;
-  background: var(--bg-parchment);
-  border: 1.5px solid var(--ink);
-  border-radius: var(--radius-sm);
-  transition: background-color var(--transition), transform var(--transition);
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 999px;
+  color: var(--ink-secondary);
+  transition: all var(--transition);
 }
 
 .subtab-btn:hover {
-  background: var(--bg-kraft);
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--ink);
 }
 
 .subtab-btn.is-active {
-  background: var(--ink);
-  color: var(--bg-parchment);
-  box-shadow: 2px 2px 0 var(--crimson);
+  background: rgba(var(--card-rgb, var(--stage-rgb)), 0.18);
+  border-color: rgba(var(--card-rgb, var(--stage-rgb)), 0.55);
+  color: var(--ink);
+  box-shadow: 0 0 20px rgba(var(--card-rgb, var(--stage-rgb)), 0.22);
 }

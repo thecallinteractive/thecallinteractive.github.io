@@ -12,6 +12,14 @@
       category: "strategy",
       featured: true,
       title: "Mecha Battle Cards",
+      theme: {
+        accent: "#FF4D3D",
+        accent2: "#FFB02E",
+        glow: "rgba(255, 77, 61, 0.28)",
+        glow2: "rgba(255, 176, 46, 0.16)",
+        rgb: "255, 77, 61",
+        code: "MECHA // 3V3 TACTICS"
+      },
       storePlatform: "google-play",
       storeUrl:
         "https://play.google.com/store/apps/details?id=com.thecallinteractive.mechabattlecards_game",
@@ -147,6 +155,14 @@
       category: "puzzle",
       featured: false,
       title: "Art Puzzle",
+      theme: {
+        accent: "#5B8CFF",
+        accent2: "#F5C469",
+        glow: "rgba(91, 140, 255, 0.28)",
+        glow2: "rgba(245, 196, 105, 0.18)",
+        rgb: "91, 140, 255",
+        code: "GALLERY // 100 CANVAS"
+      },
       storePlatform: "google-play",
       storeUrl: "https://play.google.com/store/apps/details?id=com.TheCallInteractive.ArtPuzzle",
       icon: "https://play-lh.googleusercontent.com/v2aeuBELJTlY_3nzvT9xi6tUGi1mLfhMlThVYv9DogHfNEBPE-oDgZcVE1wbRhjKIStCkFTbZ0MV8TWHYEtR=w240-h480-rw",
@@ -281,6 +297,14 @@
       category: "casual",
       featured: false,
       title: "Bonk Dog",
+      theme: {
+        accent: "#FF8A2B",
+        accent2: "#FF4F8B",
+        glow: "rgba(255, 138, 43, 0.28)",
+        glow2: "rgba(255, 79, 139, 0.16)",
+        rgb: "255, 138, 43",
+        code: "ARCADE // ONE-HIT BONK"
+      },
       storePlatform: "google-play",
       storeUrl: "https://play.google.com/store/apps/details?id=com.TheCallInteractive.BonkDog",
       icon: "https://play-lh.googleusercontent.com/ZLotluE3THu-FRgg1DCB-Pf2De7M9L9ONcvrhlm8r8uFCysjVFgRoSJvlMd2nhBg7QcrNXt2Wbin-nj-V4hsSAA=w240-h480-rw",
@@ -415,6 +439,14 @@
       category: "puzzle",
       featured: false,
       title: "Animal Link Evolution",
+      theme: {
+        accent: "#2EE69A",
+        accent2: "#4FD1FF",
+        glow: "rgba(46, 230, 154, 0.25)",
+        glow2: "rgba(79, 209, 255, 0.16)",
+        rgb: "46, 230, 154",
+        code: "CLASSIC // TILE LINK"
+      },
       storePlatform: "google-play",
       storeUrl:
         "https://play.google.com/store/apps/details?id=com.thecallinteractive.animallinkevolution",

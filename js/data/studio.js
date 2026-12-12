@@ -29,10 +29,17 @@
         primaryBtn: "Tải Game Trên CH Play",
         secondaryBtn: "Mở Kho Game (4)",
         platformPill: "Hiện chỉ có trên Android (CH Play) • Các nền tảng khác: Sắp ra mắt",
-        deckLabel: "BĂNG GAME NỔI BẬT",
-        deckDetailBtn: "Chi Tiết",
-        deckPlayBtn: "CH Play",
-        deckHint: "Chọn số 01–04 để chuyển băng game nhanh"
+        deckLabel: "SÂN KHẤU GAME TƯƠNG TÁC",
+        deckDetailBtn: "Xem Chi Tiết",
+        deckPlayBtn: "Tải CH Play",
+        deckZoomHint: "Nhấn ảnh để phóng to",
+        deckHint: "Chọn game bên dưới hoặc bấm ← / → để đổi chủ đề sân khấu",
+        stats: [
+          { value: "04", label: "Game Phát Hành" },
+          { value: "4.6★", label: "Đánh Giá Đỉnh" },
+          { value: "02", label: "Nhà Sáng Lập" },
+          { value: "7.1+", label: "Android Ready" }
+        ]
       },
       home: {
         spotlightEyebrow: "KỆ BĂNG GAME • TÓM TẮT NHANH",
@@ -139,10 +146,17 @@
         primaryBtn: "Get Games on CH Play",
         secondaryBtn: "Browse Games (4)",
         platformPill: "Currently Android (CH Play) Exclusive • Other Platforms: Coming Soon",
-        deckLabel: "FEATURED CARTRIDGE",
-        deckDetailBtn: "Details",
-        deckPlayBtn: "CH Play",
-        deckHint: "Select 01–04 to preview each cartridge"
+        deckLabel: "INTERACTIVE GAME STAGE",
+        deckDetailBtn: "Explore",
+        deckPlayBtn: "Google Play",
+        deckZoomHint: "Click preview to zoom",
+        deckHint: "Pick a title below or press ← / → to shift the stage theme",
+        stats: [
+          { value: "04", label: "Live Titles" },
+          { value: "4.6★", label: "Top Rating" },
+          { value: "02", label: "Founding Duo" },
+          { value: "7.1+", label: "Android Ready" }
+        ]
       },
       home: {
         spotlightEyebrow: "CARTRIDGE SHELF • QUICK OVERVIEW",

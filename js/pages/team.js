@@ -1,6 +1,6 @@
 /**
  * Team Page (team.html) controller:
- * Mounts interactive Member Character Cards + 3-Step Duo Workflow strip.
+ * Mounts interactive 3D Collector Character Cards + 3-Step Duo Workflow strip.
  */
 (function () {
   "use strict";
@@ -36,8 +36,8 @@
     if (workflowEl) {
       const stepsHtml = (TCI.data.team.workflow || [])
         .map(
-          (st) => `
-          <article class="workflow-step">
+          (st, idx) => `
+          <article class="workflow-step" data-reveal data-reveal-delay="${idx * 85}">
             <span class="workflow-num">${esc(st.num)}</span>
             <h3 class="workflow-title">${esc(st.title[lang])}</h3>
             <p class="workflow-desc">${esc(st.desc[lang])}</p>
@@ -46,12 +46,17 @@
         .join("");
 
       workflowEl.innerHTML = `
-        <div class="section-header">
+        <div class="section-header" data-reveal>
           <span class="section-eyebrow">${esc(tp.workflowEyebrow)}</span>
           <h2 class="section-title">${esc(tp.workflowTitle)}</h2>
         </div>
         <div class="workflow-grid">${stepsHtml}</div>
       `;
+    }
+
+    if (TCI.fx) {
+      TCI.fx.initTilt(document);
+      TCI.fx.initReveal(document);
     }
   }
 

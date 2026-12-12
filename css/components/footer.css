@@ -1,62 +1,79 @@
-/* Vintage print colophon footer */
+/* Dark Cinematic Studio Footer */
 .site-footer {
-  background: var(--bg-console);
-  color: var(--bg-parchment);
-  border-top: 4px solid var(--ink);
-  padding: 48px 0 24px;
+  position: relative;
+  background: linear-gradient(180deg, #0b0d15 0%, #06070c 100%);
+  color: var(--ink-secondary);
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 64px 0 28px;
+  overflow: hidden;
+}
+
+.site-footer::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(760px, 90%);
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(var(--stage-rgb), 0.65), transparent);
 }
 
 .footer-grid {
   display: grid;
-  grid-template-columns: 1.3fr 0.75fr 1fr;
-  gap: 32px;
-  padding-bottom: 28px;
-  border-bottom: 1px dashed rgba(244, 236, 216, 0.25);
+  grid-template-columns: 1.35fr 0.75fr 1fr;
+  gap: 40px;
+  padding-bottom: 36px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
 }
 
 .footer-brand {
   display: flex;
   align-items: center;
-  gap: 12px;
-  margin-bottom: 12px;
+  gap: 13px;
+  margin-bottom: 14px;
 }
 
 .footer-brand img {
-  width: 44px;
-  height: 44px;
-  border-radius: 8px;
-  border: 2px solid var(--brass);
+  width: 46px;
+  height: 46px;
+  border-radius: 12px;
+  border: 1.5px solid rgba(var(--stage-rgb), 0.5);
+  box-shadow: 0 0 22px rgba(var(--stage-rgb), 0.22);
   object-fit: cover;
 }
 
 .footer-brand-name {
   font-family: var(--font-display);
-  font-size: 1.25rem;
+  font-size: 1.24rem;
   font-weight: 800;
+  color: var(--ink);
+  letter-spacing: -0.02em;
 }
 
 .footer-brand-motto {
   font-family: var(--font-mono);
   font-size: 0.68rem;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: var(--amber-crt);
+  color: var(--stage-accent);
 }
 
 .footer-tagline {
   margin: 0;
-  color: rgba(244, 236, 216, 0.78);
-  font-size: 0.9rem;
+  color: var(--ink-muted);
+  font-size: 0.92rem;
   max-width: 44ch;
+  line-height: 1.65;
 }
 
 .footer-col-title {
-  margin: 0 0 12px;
+  margin: 0 0 14px;
   font-family: var(--font-mono);
-  font-size: 0.76rem;
+  font-size: 0.74rem;
   text-transform: uppercase;
-  letter-spacing: 0.08em;
-  color: var(--amber-crt);
+  letter-spacing: 0.12em;
+  color: var(--ink);
 }
 
 .footer-links {
@@ -65,27 +82,30 @@
   padding: 0;
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 10px;
 }
 
 .footer-links a {
-  color: rgba(244, 236, 216, 0.85);
-  font-size: 0.9rem;
-  transition: color var(--transition);
+  color: var(--ink-muted);
+  font-size: 0.92rem;
+  transition: color var(--transition), transform var(--transition);
+  display: inline-block;
 }
 
 .footer-links a:hover {
-  color: var(--amber-crt);
+  color: var(--stage-accent);
+  transform: translateX(3px);
 }
 
 .footer-store-note {
-  margin: 0 0 14px;
-  font-size: 0.88rem;
-  color: rgba(244, 236, 216, 0.78);
+  margin: 0 0 16px;
+  font-size: 0.89rem;
+  color: var(--ink-muted);
+  line-height: 1.6;
 }
 
 .footer-bottom {
-  padding-top: 18px;
+  padding-top: 22px;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -93,12 +113,12 @@
   flex-wrap: wrap;
   font-family: var(--font-mono);
   font-size: 0.73rem;
-  color: rgba(244, 236, 216, 0.62);
+  color: var(--ink-dim);
 }
 
 @media (max-width: 900px) {
   .footer-grid {
     grid-template-columns: 1fr;
-    gap: 24px;
+    gap: 28px;
   }
 }

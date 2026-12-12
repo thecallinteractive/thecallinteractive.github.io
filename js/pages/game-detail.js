@@ -1,6 +1,7 @@
 /**
  * Individual Game Detail Page (game.html?id=...) controller:
- * Breaks game content into 4 focused sub-tabs: Overview, Features, Gallery, Specs.
+ * Adopts the active game's custom visual color theme across the entire page,
+ * shows atmospheric backdrop + clickable screenshot preview strip, and 4 focused sub-tabs.
  */
 (function () {
   "use strict";
@@ -40,7 +41,7 @@
         )
         .join("");
       return `
-        <p class="section-subtitle" style="margin-bottom: 14px;">${esc(dp.galleryHint)}</p>
+        <p class="section-subtitle" style="margin-bottom: 16px;">${esc(dp.galleryHint)}</p>
         <div class="gallery-grid">${shots}</div>
       `;
     }
@@ -72,7 +73,7 @@
 
     return `
       <p class="detail-overview-text">${esc(game.description[lang])}</p>
-      <h3 class="section-eyebrow" style="margin: 0 0 12px;">${esc(dp.loopHeading)}</h3>
+      <h3 class="section-eyebrow" style="margin: 0 0 16px;">${esc(dp.loopHeading)}</h3>
       <div class="loop-grid">${steps}</div>
     `;
   }
@@ -80,6 +81,11 @@
   function renderGameDetail() {
     const game = getActiveGame();
     if (!game) return;
+
+    // Immerse the entire detail page in this game's signature color palette
+    if (TCI.fx && game.theme) {
+      TCI.fx.applyStageTheme(game.theme);
+    }
 
     const lang = TCI.getLang();
     const studio = TCI.data.studio;
@@ -102,10 +108,28 @@
 
     const headerEl = document.getElementById("detail-header-card");
     if (headerEl) {
+      const backdropSrc = (game.screenshots && game.screenshots[0]) || "";
+      const previewThumbsHtml = (game.screenshots || [])
+        .map(
+          (src, idx) => `
+          <button
+            type="button"
+            class="detail-preview-thumb"
+            data-hero-shot="${idx}"
+            aria-label="${esc(game.title)} screenshot ${idx + 1}"
+          >
+            <img src="${esc(src)}" alt="${esc(game.title)} preview ${idx + 1}" ${TCI.imgFallbackAttr()} />
+          </button>`
+        )
+        .join("");
+
       headerEl.innerHTML = `
+        <div class="detail-backdrop" aria-hidden="true">
+          <img src="${esc(backdropSrc)}" alt="" ${TCI.imgFallbackAttr()} />
+        </div>
         <div class="detail-spine">
           <span>${esc(game.serial)} • ${esc(game.releaseMeta)}</span>
-          <span>${esc(game.badge[lang])}</span>
+          <span class="detail-spine-badge">${esc(game.badge[lang])}</span>
         </div>
         <div class="detail-header-body">
           <div class="detail-identity">
@@ -134,7 +158,14 @@
             </a>
           </div>
         </div>
+        <div class="detail-preview-strip">${previewThumbsHtml}</div>
       `;
+
+      headerEl.querySelectorAll("[data-hero-shot]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          TCI.components.lightbox.open(game.id, Number(btn.dataset.heroShot) || 0);
+        });
+      });
     }
 
     const inspectorEl = document.getElementById("detail-inspector");
@@ -169,13 +200,19 @@
     const relatedEl = document.getElementById("detail-related");
     if (relatedEl) {
       const others = (TCI.data.games || []).filter((g) => g.id !== game.id);
-      const cards = others.map((g) => TCI.components.spotlightCardHtml(g)).join("");
+      const cards = others.map((g, idx) => TCI.components.spotlightCardHtml(g, idx)).join("");
       relatedEl.innerHTML = `
-        <div class="section-header">
+        <div class="section-header" data-reveal>
+          <span class="section-eyebrow">THE CALL INTERACTIVE</span>
           <h2 class="section-title">${esc(dp.relatedTitle)}</h2>
         </div>
         <div class="related-grid">${cards}</div>
       `;
+    }
+
+    if (TCI.fx) {
+      TCI.fx.initTilt(document);
+      TCI.fx.initReveal(document);
     }
   }
 
